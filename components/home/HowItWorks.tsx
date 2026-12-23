@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 const steps = [
@@ -20,24 +23,70 @@ const steps = [
 ];
 
 export function HowItWorks() {
+  const timeline = useRef<HTMLOListElement>(null);
+  const [started, setStarted] = useState(false);
+  useEffect(() => {
+    const node = timeline.current;
+    if (!node) return;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let observer: IntersectionObserver | undefined;
+    let visible = false;
+    let introDone = !document.querySelector(".brand-intro") ||
+      document.documentElement.dataset.brandIntroComplete === "true" ||
+      getComputedStyle(document.querySelector(".brand-intro")!).visibility === "hidden";
+    const tryStart = () => {
+      if (visible && introDone) finish();
+    };
+    const onIntroComplete = () => {
+      introDone = true;
+      tryStart();
+    };
+    const finish = () => {
+      setStarted(true);
+      observer?.disconnect();
+    };
+    const onMotionChange = () => {
+      if (motion.matches) finish();
+    };
+    if (motion.matches || !("IntersectionObserver" in window)) {
+      if (motion.matches) finish();
+      else {
+        visible = true;
+        tryStart();
+      }
+    } else {
+      observer = new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting && entry.intersectionRatio >= 0.35;
+        tryStart();
+      }, { threshold: 0.35 });
+      observer.observe(node);
+    }
+    motion.addEventListener("change", onMotionChange);
+    window.addEventListener("brand-intro-complete", onIntroComplete);
+    return () => {
+      observer?.disconnect();
+      motion.removeEventListener("change", onMotionChange);
+      window.removeEventListener("brand-intro-complete", onIntroComplete);
+    };
+  }, []);
+
   return (
-    <section id="how-it-works" className="section-spacing theme-section px-4 sm:px-6 lg:px-8">
+    <section id="how-it-works" className="section-spacing scroll-mt-20 theme-section px-4 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <SectionHeading title="Tap. Connect. Done." />
-        <div className="section-content-gap grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+        <ol ref={timeline} className="order-timeline section-content-gap" data-started={started}>
           {steps.map((step, index) => (
-            <article key={step.title} className="relative rounded-lg border p-6 theme-card">
-              {index < steps.length - 1 ? (
-                <div className="absolute left-[calc(100%-4px)] top-10 hidden h-px w-5 bg-[#00A8C0]/60 lg:block" />
-              ) : null}
-              <span className="text-sm font-black theme-accent">
+            <li key={step.title} className="order-timeline-step" style={{ "--step": index } as CSSProperties}>
+              <span className="order-timeline-marker text-sm font-semibold">
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <h3 className="mt-4 text-xl font-bold theme-text">{step.title}</h3>
-              <p className="mt-3 text-sm leading-6 theme-text-secondary">{step.description}</p>
-            </article>
+              <div className="order-timeline-copy">
+                <h3 className="text-base font-semibold theme-text sm:text-lg">{step.title}</h3>
+                <p className="mt-3 text-sm leading-6 theme-text-secondary">{step.description}</p>
+              </div>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );

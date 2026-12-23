@@ -8,9 +8,7 @@ const columns = [
   {
     title: "Products",
     links: [
-      { label: "Review Stands", href: "/products" },
-      { label: "Social NFC", href: "/products" },
-      { label: "Smart Cards", href: "/products" },
+      { label: "All products", href: "/products" },
       { label: "Custom NFC", href: "/customize" },
     ],
   },
@@ -19,7 +17,7 @@ const columns = [
     links: [
       { label: "Bulk Orders", href: "/#custom" },
       { label: "How It Works", href: "/#how-it-works" },
-      { label: "About", href: "/#home" },
+      { label: "Our team", href: "/connect/team" },
       { label: "Contact", href: "/#contact" },
     ],
   },
@@ -27,9 +25,7 @@ const columns = [
     title: "Support",
     links: [
       { label: "FAQ", href: "/#faq" },
-      { label: "Shipping", href: "/#contact" },
-      { label: "Returns", href: "/#contact" },
-      { label: "Privacy", href: "/#contact" },
+      { label: "Ask about shipping or returns", href: "/#contact" },
       { label: "Admin", href: "/admin/login" },
     ],
   },
@@ -42,8 +38,6 @@ const columns = [
         external: true,
         ariaLabel: "Visit TapTapTap on Facebook, opens in a new tab",
       },
-      { label: "Instagram", href: "/#contact" },
-      { label: "TikTok", href: "/#contact" },
     ],
   },
 ];
@@ -66,9 +60,6 @@ export function Footer() {
               </span>
               <span className="text-lg font-bold text-white">TapTapTap</span>
             </div>
-            <p className="mt-4 max-w-sm text-sm leading-6 theme-footer-muted">
-              Smart NFC products made simple.
-            </p>
             <a
               href={`mailto:${email}`}
               data-analytics-event="email_click"
@@ -80,16 +71,16 @@ export function Footer() {
             </a>
           </div>
 
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-6 lg:grid-cols-4">
             {columns.map((column) => (
               <div key={column.title}>
-                <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-white">
+                <h3 className="text-sm font-semibold text-white">
                   {column.title}
                 </h3>
                 <ul className="mt-4 space-y-3">
                   {column.links.map((link) => (
                     <li key={link.label}>
-                      {link.external ? (
+                      {"external" in link && link.external ? (
                         <a
                           href={link.href}
                           target="_blank"
@@ -105,7 +96,6 @@ export function Footer() {
                       ) : (
                         <Link
                           href={link.href}
-                          aria-label={link.ariaLabel}
                           className="text-sm theme-footer-muted transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00A8C0]"
                         >
                           {link.label}

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ConnectHub } from "@/components/connect/ConnectHub";
+import { BrandIntro } from "@/components/home/BrandIntro";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.taptaptap.shop"),
@@ -28,5 +29,10 @@ export const metadata: Metadata = {
 };
 
 export default function ConnectPage() {
-  return <ConnectHub variant="main" />;
+  return (
+    <>
+      <BrandIntro />
+      <ConnectHub />
+    </>
+  );
 }

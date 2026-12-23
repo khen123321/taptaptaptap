@@ -43,7 +43,7 @@ export function WhyTapTapTap() {
           {features.map(({ title, description, icon: Icon }) => (
             <article key={title} className="rounded-lg border p-6 theme-card">
               <Icon className="h-7 w-7 theme-accent" aria-hidden />
-              <h3 className="mt-5 text-sm font-black uppercase tracking-[0.16em] theme-text">
+              <h3 className="mt-5 text-sm font-semibold theme-text">
                 {title}
               </h3>
               <p className="mt-3 text-sm leading-6 theme-text-secondary">{description}</p>

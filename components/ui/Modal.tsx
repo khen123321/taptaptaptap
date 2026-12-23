@@ -5,7 +5,18 @@ import { useEffect, useRef } from "react";
 import type { ReactNode } from "react";
 
 const focusableSelector =
-  'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])';
+  'a[href], button:not([disabled]), textarea, input, select, summary, [tabindex]:not([tabindex="-1"])';
+
+// React detaches the old dialog ref before attaching a replacement dialog.
+export function restoreDialogFocus(node: HTMLDivElement | null) {
+  if (!node) return;
+  const trigger = document.activeElement;
+  return () => {
+    if (trigger instanceof HTMLElement && trigger.isConnected) {
+      trigger.focus({ preventScroll: true });
+    }
+  };
+}
 
 type ModalProps = {
   children: ReactNode;
@@ -28,9 +39,10 @@ export function Modal({
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    closeButtonRef.current?.focus();
+    closeButtonRef.current?.focus({ preventScroll: true });
+  }, []);
+
+  useEffect(() => {
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -61,13 +73,13 @@ export function Modal({
     document.addEventListener("keydown", handleKeyDown);
 
     return () => {
-      document.body.style.overflow = previousOverflow;
       document.removeEventListener("keydown", handleKeyDown);
     };
   }, [onClose]);
 
   return (
     <div
+      ref={restoreDialogFocus}
       className="fixed inset-0 z-[90] flex items-center justify-center px-2 py-2 sm:px-4 sm:py-5"
       style={{ background: "var(--overlay)" }}
       onMouseDown={(event) => {

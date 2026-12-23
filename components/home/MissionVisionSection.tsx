@@ -18,10 +18,10 @@ export function MissionVisionSection() {
     <section className="section-spacing theme-section-alt px-4 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="mb-3 text-xs font-bold uppercase tracking-[0.22em] theme-accent">
+          <p className="mb-3 text-sm font-semibold theme-accent">
             OUR PURPOSE
           </p>
-          <h2 className="text-3xl font-black tracking-normal theme-text sm:text-4xl lg:text-5xl">
+          <h2 className="text-3xl font-bold tracking-normal theme-text sm:text-4xl">
             Built to Make Business Connections Simpler
           </h2>
           <p className="mt-4 text-base leading-7 theme-text-secondary sm:text-lg">
@@ -52,10 +52,10 @@ export function MissionVisionSection() {
                     <div className="h-px flex-1 bg-gradient-to-r from-[var(--accent)]/50 to-transparent" aria-hidden />
                   </div>
 
-                  <h3 className="mt-8 text-xs font-black uppercase tracking-[0.22em] theme-accent">
+                  <h3 className="mt-8 text-lg font-semibold theme-accent">
                     {label}
                   </h3>
-                  <p className="mt-4 max-w-xl text-xl font-semibold leading-8 theme-text sm:text-2xl sm:leading-9">
+                  <p className="mt-4 max-w-xl text-base leading-6 theme-text-secondary">
                     {text}
                   </p>
                 </div>

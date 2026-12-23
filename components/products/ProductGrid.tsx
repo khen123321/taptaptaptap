@@ -3,14 +3,14 @@
 import Autoplay from "embla-carousel-autoplay";
 import useEmblaCarousel from "embla-carousel-react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { OrderContactModal, type OrderContactDetails } from "@/components/products/OrderContactModal";
 import { ProductCard } from "@/components/products/ProductCard";
 import { ProductDetailsModal } from "@/components/products/ProductDetailsModal";
 import { trackEvent } from "@/lib/analytics/client";
 import type { Product } from "@/types/product";
 
-export function ProductGrid({ products }: { products: Product[] }) {
+export function ProductGrid({ products, homepage = false }: { products: Product[]; homepage?: boolean }) {
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [orderContact, setOrderContact] = useState<OrderContactDetails | null>(null);
   const shouldAutoplay = useShouldAutoplay();
@@ -31,6 +31,16 @@ export function ProductGrid({ products }: { products: Product[] }) {
       skipSnaps: false,
     },
     [autoplay],
+  );
+
+  const subscribe = useCallback((notify: () => void) => {
+    emblaApi?.on("reInit", notify);
+    return () => { emblaApi?.off("reInit", notify); };
+  }, [emblaApi]);
+  const canScroll = useSyncExternalStore(
+    subscribe,
+    () => (emblaApi?.scrollSnapList().length ?? products.length) > 1,
+    () => products.length > 1,
   );
 
   const syncAutoplay = useCallback(() => {
@@ -99,7 +109,7 @@ export function ProductGrid({ products }: { products: Product[] }) {
     <>
       {products.length ? (
         <div className="section-content-gap">
-          <div className="mb-4 flex justify-end gap-2">
+          <div hidden={!canScroll} className="mb-4 flex justify-end gap-2">
             <CarouselButton label="Previous product" onClick={scrollPrev}>
               <ChevronLeft className="h-4 w-4" aria-hidden />
             </CarouselButton>
@@ -112,7 +122,7 @@ export function ProductGrid({ products }: { products: Product[] }) {
             <div className="flex gap-5">
               {products.map((product) => (
                 <ProductAnalyticsSlide key={product.id} product={product}>
-                  <ProductCard product={product} onViewDetails={openProduct} />
+                  <ProductCard homepage={homepage} product={product} onViewDetails={openProduct} />
                 </ProductAnalyticsSlide>
               ))}
             </div>
@@ -120,7 +130,7 @@ export function ProductGrid({ products }: { products: Product[] }) {
         </div>
       ) : (
         <div className="section-content-gap rounded-lg border p-8 text-center theme-card">
-          <p className="font-bold theme-text">No published products yet.</p>
+          <p className="font-bold theme-text">No products are currently available.</p>
         </div>
       )}
 

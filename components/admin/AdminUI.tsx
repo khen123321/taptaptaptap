@@ -1,5 +1,7 @@
 "use client";
 
+import { restoreDialogFocus } from "@/components/ui/Modal";
+
 import {
   Boxes,
   Eye,
@@ -196,6 +198,7 @@ export function AdminModal({
     <div
       className="fixed inset-0 z-[100] flex items-center justify-center px-3 py-4 sm:px-6"
       style={{ background: "var(--overlay)" }}
+      ref={restoreDialogFocus}
       role="dialog"
       aria-modal="true"
       aria-labelledby="admin-modal-title"

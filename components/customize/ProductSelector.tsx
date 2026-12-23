@@ -32,10 +32,6 @@ export function ProductSelector({ value, onChange }: ProductSelectorProps) {
           aria-hidden
         />
       </div>
-      <p className="mt-3 text-xs leading-5 theme-text-muted">
-        More product mockups such as PVC NFC cards, wall plates, and stickers
-        can be added later.
-      </p>
     </div>
   );
 }

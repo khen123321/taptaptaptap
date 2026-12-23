@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CustomizerLayout } from "@/components/customize/CustomizerLayout";
 import { Footer } from "@/components/layout/Footer";
+import { getPublishedProductBySlug } from "@/lib/products";
 import { Navbar } from "@/components/layout/Navbar";
 
 export const metadata: Metadata = {
@@ -9,31 +10,30 @@ export const metadata: Metadata = {
     "Upload your artwork and preview how it could look on a custom TapTapTap NFC table sign.",
 };
 
-export default function CustomizePage() {
-  return (
-    <div className="min-h-screen theme-page">
-      <Navbar />
-      <main className="theme-section px-4 pb-16 pt-24 sm:px-6 sm:pb-24 sm:pt-28 lg:px-8 lg:pt-32">
-        <section className="mx-auto max-w-7xl">
-          <div className="max-w-3xl">
-            <p className="mb-4 text-xs font-bold uppercase tracking-[0.22em] theme-accent">
-              Create Your Own
-            </p>
-            <h1 className="text-3xl font-black leading-tight tracking-normal theme-text sm:text-5xl lg:text-6xl">
-              See your design before you order.
-            </h1>
-            <p className="mt-4 max-w-2xl text-base leading-7 theme-text-secondary sm:mt-5 sm:text-lg sm:leading-8">
-              Upload your artwork and preview how it could look on your
-              TapTapTap NFC product.
-            </p>
-            <p className="mt-4 rounded-md border px-4 py-3 text-sm leading-6 theme-subtle theme-text-secondary">
-              Preview is for visualization purposes. Final print placement may
-              be adjusted before production.
-            </p>
-          </div>
+export default async function CustomizePage({ searchParams }: PageProps<"/customize">) {
+  const { product, quantity } = await searchParams;
+  const slug = typeof product === "string" && /^[a-z0-9-]+$/.test(product)
+    ? product
+    : "custom-branded-nfc-sign";
+  const item = await getPublishedProductBySlug(slug);
+  const sign = item?.type === "custom" && /^\/customize(?:[?#]|$)/.test(item.ctaHref) ? item : null;
+  const initialQuantity = quantity === "2" ? 2 : 1;
 
-          <div className="mt-10">
-            <CustomizerLayout />
+  return (
+    <div className="min-h-screen theme-page storefront">
+      <Navbar />
+      <main className="theme-section px-4 pb-10 pt-24 sm:px-6 sm:pb-14 sm:pt-28 lg:px-8">
+        <section className="mx-auto max-w-xl lg:max-w-7xl [--form-error:#a31818] [[data-theme=dark]_&]:[--form-error:#ffb4b4]">
+          <h1 className="text-2xl font-bold leading-tight theme-text sm:text-3xl">
+            Customize your NFC sign
+          </h1>
+          <div className="mt-4 lg:mt-6">
+            <CustomizerLayout
+              key={`${slug}:${initialQuantity}`}
+              initialQuantity={initialQuantity}
+              singlePrice={sign?.buyOnePrice}
+              bundlePrice={sign?.buyTwoPrice}
+            />
           </div>
         </section>
       </main>

@@ -1,12 +1,15 @@
 "use client";
 
-import { Download, Move, Nfc } from "lucide-react";
 import type { PointerEvent, ReactNode } from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { formatPhp } from "@/lib/format";
 import { getMatrix3dForQuad, getQuadSize } from "@/lib/perspective";
 import type { FitMode, MockupProduct, UploadedDesign } from "@/types/customize";
 
 type MockupPreviewProps = {
+  quantity: number;
+  singlePrice?: number;
+  bundlePrice?: number;
   product: MockupProduct;
   uploadedImage: UploadedDesign | null;
   fitMode: FitMode;
@@ -21,6 +24,9 @@ type MockupPreviewProps = {
 };
 
 export function MockupPreview({
+  quantity,
+  singlePrice,
+  bundlePrice,
   product,
   uploadedImage,
   fitMode,
@@ -109,22 +115,20 @@ export function MockupPreview({
   };
 
   return (
-    <section className="rounded-lg border p-4 theme-card-elevated sm:p-6 lg:sticky lg:top-28">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <p className="text-xs font-bold uppercase tracking-[0.2em] theme-accent">
-            Live Preview
-          </p>
-          <h2 className="mt-2 text-xl font-bold theme-text">{product.name}</h2>
-        </div>
-        <div className="rounded-md border theme-border bg-[var(--surface-secondary)] px-3 py-2 text-sm font-bold theme-text">
-          Starting at <span className="theme-accent">₱1,099</span>
-        </div>
+    <section aria-label="Live preview" className="mx-auto max-w-[min(680px,72svh)]">
+      <div className="mb-2 flex items-center justify-between gap-2 text-sm">
+        <h2 className="font-semibold theme-text">{product.name}</h2>
+        <span aria-live="polite" className="theme-text-secondary">
+          {quantity === 2 && bundlePrice ? (
+            <>Buy 2 <strong className="theme-text">{formatPhp(bundlePrice)}</strong></>
+          ) : singlePrice ? (
+            <>From <strong className="theme-text">{formatPhp(singlePrice)}</strong></>
+          ) : "Price on request"}
+        </span>
       </div>
-
       <div
         ref={mockupFrameRef}
-        className="relative mx-auto mt-5 w-full max-w-[680px] overflow-hidden bg-black sm:mt-6"
+        className="relative w-full overflow-hidden rounded-md bg-black"
         style={{ aspectRatio: product.aspectRatio }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -170,16 +174,7 @@ export function MockupPreview({
         ) : null}
       </div>
 
-      {!uploadedImage ? (
-        <div className="mt-4 rounded-lg border p-4 text-center theme-subtle">
-          <Nfc className="mx-auto h-6 w-6 theme-accent" aria-hidden />
-          <p className="mt-2 text-sm font-semibold theme-text">
-            Upload your design to preview it here.
-          </p>
-        </div>
-      ) : null}
-
-      <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4">
+      <div className="mt-3 grid grid-cols-4 gap-2">
         <PreviewButton active={fitMode === "fit"} onClick={() => onFitModeChange("fit")}>
           Fit
         </PreviewButton>
@@ -187,27 +182,18 @@ export function MockupPreview({
           Fill
         </PreviewButton>
         <PreviewButton onClick={onCenter}>
-          <Move className="h-4 w-4" aria-hidden />
           Center
         </PreviewButton>
         <PreviewButton onClick={onReset}>Reset</PreviewButton>
       </div>
-
-      <button
-        type="button"
-      disabled
-        className="mt-3 inline-flex min-h-11 w-full cursor-not-allowed items-center justify-center gap-2 rounded-md border theme-border bg-[var(--surface-secondary)] px-4 text-sm font-semibold theme-text-muted"
-      >
-        <Download className="h-4 w-4" aria-hidden />
-        Download Preview Coming soon
-      </button>
+      <p className="mt-2 text-center text-xs leading-5 theme-text-muted">Final print placement may vary.</p>
     </section>
   );
 }
 
 function PreviewButton({
   children,
-  active = false,
+  active,
   onClick,
 }: {
   children: ReactNode;
@@ -218,7 +204,8 @@ function PreviewButton({
     <button
       type="button"
       onClick={onClick}
-      className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-md border px-3 text-sm font-bold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00A8C0] ${
+      aria-pressed={active}
+      className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-md border px-1 text-sm font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00A8C0] ${
         active
           ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--button-primary-text)]"
           : "theme-border bg-[var(--surface-secondary)] theme-text hover:border-[var(--accent)] hover:bg-[var(--accent-soft)]"
