@@ -1,6 +1,6 @@
 "use client";
 
-import { Link2, Minus, Plus } from "lucide-react";
+import { Minus, Plus } from "lucide-react";
 
 type CustomOrderDetailsProps = {
   destinationUrl: string;
@@ -12,8 +12,6 @@ type CustomOrderDetailsProps = {
   onNotesChange: (value: string) => void;
 };
 
-const examples = ["Google Review", "Facebook", "Instagram", "TikTok", "Website", "Menu", "Portfolio"];
-
 export function CustomOrderDetails({
   destinationUrl,
   quantity,
@@ -24,15 +22,10 @@ export function CustomOrderDetails({
   onNotesChange,
 }: CustomOrderDetailsProps) {
   return (
-    <div className="rounded-lg border p-5 theme-card">
-      <div className="flex items-center gap-3">
-        <Link2 className="h-5 w-5 theme-accent" aria-hidden />
-        <h2 className="text-base font-bold theme-text">Order Details</h2>
-      </div>
-
-      <div className="mt-5">
+    <div className="space-y-4 border-t pt-4 theme-border">
+      <div>
         <label htmlFor="destination-url" className="text-sm font-bold theme-text">
-          Where should the NFC open?
+          NFC destination URL
         </label>
         <input
           id="destination-url"
@@ -40,34 +33,25 @@ export function CustomOrderDetails({
           value={destinationUrl}
           onChange={(event) => onDestinationUrlChange(event.target.value)}
           placeholder="https://..."
-          aria-describedby="destination-help destination-error"
-          className="mt-3 min-h-12 w-full rounded-md border theme-border bg-[var(--surface-secondary)] px-4 text-sm theme-text outline-none transition placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:ring-2 focus:ring-[#00A8C0]/25"
+          aria-invalid={Boolean(urlError)}
+          aria-describedby={urlError ? "destination-error" : "destination-help"}
+          className="mt-2 min-h-12 w-full rounded-md border theme-border bg-[var(--surface-secondary)] px-3 text-base theme-text outline-none transition placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:ring-2 focus:ring-[#00A8C0]/25"
         />
         <p id="destination-help" className="mt-2 text-xs leading-5 theme-text-muted">
-          This is the link we will program into your NFC product.
+          Enter your review page, menu, website, or social link.
         </p>
         {urlError ? (
-          <p id="destination-error" className="mt-2 text-sm text-red-200">
+          <p id="destination-error" role="alert" className="mt-2 text-sm [color:var(--form-error)]">
             {urlError}
           </p>
         ) : null}
-        <div className="mt-3 flex flex-wrap gap-2">
-          {examples.map((example) => (
-            <span
-              key={example}
-              className="rounded border px-2.5 py-1 text-xs font-medium theme-subtle theme-text-muted"
-            >
-              {example}
-            </span>
-          ))}
-        </div>
       </div>
 
-      <div className="mt-6">
+      <div className="flex items-center justify-between">
         <label className="text-sm font-bold theme-text" htmlFor="quantity-display">
           Quantity
         </label>
-        <div className="mt-3 inline-flex rounded-md border theme-border bg-[var(--surface-secondary)] p-1">
+        <div className="inline-flex rounded-md border theme-border bg-[var(--surface-secondary)] p-1">
           <button
             type="button"
             aria-label="Decrease quantity"
@@ -93,17 +77,17 @@ export function CustomOrderDetails({
         </div>
       </div>
 
-      <div className="mt-6">
+      <div>
         <label htmlFor="notes" className="text-sm font-bold theme-text">
-          Special instructions
+          Special instructions (optional)
         </label>
         <textarea
           id="notes"
           value={notes}
           onChange={(event) => onNotesChange(event.target.value)}
-          placeholder="Tell us anything we should know about your design or NFC destination."
-          rows={4}
-          className="mt-3 w-full resize-y rounded-md border theme-border bg-[var(--surface-secondary)] px-4 py-3 text-sm leading-6 theme-text outline-none transition placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:ring-2 focus:ring-[#00A8C0]/25"
+          placeholder="Design or setup notes"
+          rows={2}
+          className="mt-2 w-full resize-y rounded-md border theme-border bg-[var(--surface-secondary)] px-3 py-3 text-base leading-6 theme-text outline-none transition placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:ring-2 focus:ring-[#00A8C0]/25"
         />
       </div>
     </div>

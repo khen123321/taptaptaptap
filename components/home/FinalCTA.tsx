@@ -8,7 +8,7 @@ export function FinalCTA() {
   return (
     <section className="section-spacing theme-section px-4 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-4xl text-center">
-        <h2 className="text-3xl font-black tracking-normal theme-text sm:text-5xl">
+        <h2 className="text-3xl font-bold tracking-normal theme-text sm:text-4xl">
           Ready to make every tap count?
         </h2>
         <p className="mx-auto mt-4 max-w-xl text-lg leading-8 theme-text-secondary">

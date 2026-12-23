@@ -158,7 +158,7 @@ export function Navbar() {
             <div className="mt-3 grid grid-cols-1 gap-3">
               <Button
                 href="/products"
-                className="hero-cta-primary w-full"
+                className="w-full"
                 onClick={() => setOpen(false)}
                 data-analytics-event="shop_click"
                 data-analytics-cta="mobile-navbar-shop-now"

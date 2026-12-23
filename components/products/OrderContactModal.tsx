@@ -51,37 +51,26 @@ Thank you.`;
       descriptionId={descriptionId}
       closeLabel="Close order contact modal"
       onClose={onClose}
-      className="max-w-2xl p-5 sm:p-7"
+      className="max-w-lg p-5 sm:p-6"
     >
-      <div className="-mt-6 pr-10 sm:mt-0">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] theme-accent">
-          Order Inquiry
-        </p>
-        <h2 id={titleId} className="mt-3 text-2xl font-black tracking-normal theme-text sm:text-3xl">
-          Ready to Order?
-        </h2>
-        <p id={descriptionId} className="mt-4 text-sm leading-6 theme-text-secondary sm:text-base sm:leading-7">
-          Choose how you&apos;d like to contact TapTapTap to complete your order.
+      <h2 id={titleId} className="-mt-10 pr-12 text-2xl font-bold theme-text">Order inquiry</h2>
+      <div className="mt-6 border-y theme-border py-4">
+        <h3 className="text-base font-semibold theme-text">{order.productName}</h3>
+        <p className="mt-2 flex items-center justify-between gap-3 theme-text-secondary">
+          {order.packageLabel}
+          <strong className="text-xl tabular-nums theme-text">{formatPhp(order.price)}</strong>
         </p>
       </div>
-
-      <div className="mt-6 rounded-lg border p-4 theme-subtle">
-        <p className="text-xs font-black uppercase tracking-[0.14em] theme-text-muted">
-          Order Summary
-        </p>
-        <h3 className="mt-3 text-xl font-black theme-text">{order.productName}</h3>
-        <p className="mt-2 text-sm theme-text-secondary">
-          {order.packageLabel} • {formatPhp(order.price)}
-        </p>
-      </div>
-
-      <div className="mt-5 grid gap-3 sm:grid-cols-2">
+      <p id={descriptionId} className="mt-4 text-sm leading-6 theme-text-secondary">
+        Contact us to confirm your order and delivery details.
+      </p>
+      <div className="mt-4 grid gap-3 sm:grid-cols-2">
         <a
           href={mailto}
           data-analytics-event="email_click"
           data-analytics-cta="order-email"
           data-analytics-source="order-contact-modal"
-          className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md border border-[var(--accent)] bg-[var(--accent)] px-4 text-sm font-bold text-[var(--button-primary-text)] transition hover:bg-[var(--accent-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+          className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md border border-[var(--accent)] bg-[var(--accent)] px-4 text-sm font-semibold text-[var(--button-primary-text)] transition hover:bg-[var(--accent-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
         >
           <Mail className="h-4 w-4" aria-hidden />
           Email Us
@@ -94,16 +83,13 @@ Thank you.`;
           data-analytics-event="facebook_click"
           data-analytics-cta="order-facebook"
           data-analytics-source="order-contact-modal"
-          className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md border theme-border bg-[var(--surface)] px-4 text-sm font-bold theme-text transition hover:border-[var(--accent)] hover:bg-[var(--accent-soft)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+          className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md border theme-border bg-[var(--surface)] px-4 text-sm font-semibold theme-text transition hover:border-[var(--accent)] hover:bg-[var(--accent-soft)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
         >
           <MessageCircle className="h-4 w-4 text-[var(--accent)]" aria-hidden />
-          Message on Facebook
+          Facebook
         </a>
       </div>
 
-      <p className="mt-4 text-sm leading-6 theme-text-muted">
-        We&apos;ll help confirm your order details, customization, payment, and delivery.
-      </p>
     </Modal>
   );
 }

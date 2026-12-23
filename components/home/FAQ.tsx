@@ -46,7 +46,7 @@ export function FAQ() {
   const [openIndex, setOpenIndex] = useState(0);
 
   return (
-    <section id="faq" className="section-spacing theme-section-alt px-4 sm:px-6 lg:px-8">
+    <section id="faq" className="section-spacing scroll-mt-20 theme-section-alt px-4 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-4xl">
         <SectionHeading title="Questions before you tap?" />
         <div className="section-content-gap divide-y divide-[var(--border)] rounded-lg border theme-card">
@@ -56,7 +56,7 @@ export function FAQ() {
               <div key={faq.question}>
                 <button
                   type="button"
-                  className="flex w-full items-center justify-between gap-4 px-5 py-5 text-left text-base font-bold theme-text transition hover:bg-[var(--accent-soft)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--accent)] sm:px-6"
+                  className="flex w-full items-center justify-between gap-4 px-5 py-5 text-left text-base font-semibold theme-text transition hover:bg-[var(--accent-soft)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--accent)] sm:px-6"
                   aria-expanded={isOpen}
                   aria-controls={`faq-${index}`}
                   onClick={() => setOpenIndex(isOpen ? -1 : index)}

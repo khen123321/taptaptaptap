@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Suspense } from "react";
+import Script from "next/script";
 import { AnalyticsTracker } from "@/components/analytics/AnalyticsTracker";
 import { ThemeInitializer } from "@/components/theme/ThemeInitializer";
 import "./globals.css";
@@ -46,6 +47,19 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">
+        <Script id="initial-theme" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: `
+          (function () {
+            var theme;
+            try { theme = localStorage.getItem("taptaptap-theme"); } catch (_) {}
+            if (theme !== "dark" && theme !== "light") {
+              try {
+                var match = document.cookie.match(/(?:^|; )taptaptap-theme=(light|dark)(?:;|$)/);
+                theme = match && match[1];
+              } catch (_) {}
+            }
+            document.documentElement.dataset.theme = theme === "dark" ? "dark" : "light";
+          })();
+        ` }} />
         <ThemeInitializer />
         <Suspense fallback={null}>
           <AnalyticsTracker />

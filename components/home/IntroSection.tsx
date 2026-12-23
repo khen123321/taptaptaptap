@@ -24,14 +24,14 @@ const steps = [
     number: "01",
     title: "Tap Your Phone",
     description: "Simply tap your phone on the TapTapTap card.",
-    image: "/images/how-it-works/step-1-tap.jpg",
+    image: "/images/how-it-works/step-1-tap.webp",
     alt: "Hand holding a smartphone near a TapTapTap NFC sign",
   },
   {
     number: "02",
     title: "Tap the Notification",
     description: "A notification instantly appears on your phone.",
-    image: "/images/how-it-works/step-2-detect.jpg",
+    image: "/images/how-it-works/step-2-detect.webp",
     alt: "Smartphone detecting an NFC tag",
   },
   {
@@ -39,7 +39,7 @@ const steps = [
     title: "Open the Link",
     description:
       "Tap it to go directly to the business page, review page, menu, or website.",
-    image: "/images/how-it-works/step-3-open.jpg",
+    image: "/images/how-it-works/step-3-open.webp",
     alt: "Smartphone displaying an opened destination link",
   },
 ];
@@ -74,15 +74,15 @@ export function IntroSection() {
           description="Tap your phone, open the link, and connect instantly. No app needed."
         />
 
-        <div className="section-content-gap mx-auto grid max-w-6xl gap-4 lg:grid-cols-[1fr_auto_1fr_auto_1fr] lg:items-center">
+        <div className="section-content-gap mx-auto grid max-w-6xl gap-4 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)] lg:items-stretch">
           {steps.map((step, index) => (
             <StepWithArrow key={step.number} step={step} showArrow={index < steps.length - 1} />
           ))}
         </div>
 
         <div className="mx-auto mt-10 max-w-7xl text-center">
-          <p className="text-sm font-bold uppercase tracking-[0.18em] theme-text-muted">
-            One tap can open:
+          <p className="text-sm font-semibold uppercase theme-text-muted">
+            ONE TAP CAN OPEN:
           </p>
           <div className="tap-open-marquee mt-5 grid gap-3 overflow-hidden">
             {destinationRows.map((destinations, index) => (
@@ -107,7 +107,7 @@ function DestinationMarqueeRow({
   direction: "left" | "right";
 }) {
   return (
-    <div className="tap-open-marquee-viewport">
+    <div className="tap-open-marquee-viewport" tabIndex={0} role="region" aria-label={direction === "left" ? "Review and social destinations" : "Business destinations"}>
       <div
         className={`tap-open-marquee-track ${
           direction === "right" ? "tap-open-marquee-track-reverse" : ""
@@ -115,6 +115,8 @@ function DestinationMarqueeRow({
         aria-label="TapTapTap NFC destinations"
       >
         <DestinationGroup destinations={destinations} />
+        <DestinationGroup destinations={destinations} duplicate />
+        <DestinationGroup destinations={destinations} duplicate />
         <DestinationGroup destinations={destinations} duplicate />
       </div>
     </div>
@@ -169,13 +171,13 @@ function StepWithArrow({
 
 function StepCard({ step }: { step: (typeof steps)[number] }) {
   return (
-    <article className="h-full rounded-lg border p-3 theme-card">
+    <article className="h-full min-w-0 rounded-lg border p-3 theme-card shadow-[0_8px_24px_rgba(10,17,20,0.07)]">
       <StepImage src={step.image} alt={step.alt} />
       <div className="px-2 pb-3 pt-5">
-        <p className="text-xs font-black uppercase tracking-[0.2em] theme-accent">
+        <p className="text-sm font-semibold theme-accent">
           {step.number}
         </p>
-        <h3 className="mt-2 text-xl font-black tracking-normal theme-text">
+        <h3 className="mt-2 text-base font-semibold theme-text sm:text-lg">
           {step.title}
         </h3>
         <p className="mt-3 text-sm leading-6 theme-text-secondary">
@@ -193,8 +195,7 @@ function StepImage({ src, alt }: { src: string; alt: string }) {
     <div className="relative aspect-[4/3] overflow-hidden rounded-md border theme-border bg-[var(--surface-secondary)]">
       {hasError ? (
         <div className="flex h-full flex-col items-center justify-center px-5 text-center">
-          <p className="text-sm font-bold theme-text">Step image coming soon</p>
-          <p className="mt-2 break-all text-xs leading-5 theme-text-muted">{src}</p>
+          <p className="text-sm font-bold theme-text">{alt}</p>
         </div>
       ) : (
         <Image
@@ -202,7 +203,7 @@ function StepImage({ src, alt }: { src: string; alt: string }) {
           alt={alt}
           fill
           sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 100vw"
-          className="object-cover"
+          className="object-contain"
           onError={() => setHasError(true)}
         />
       )}

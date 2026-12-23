@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { BarChart3, Boxes, ExternalLink, LayoutDashboard, LogOut, MapPin, Package, ReceiptText } from "lucide-react";
+import { BarChart3, Boxes, ExternalLink, LayoutDashboard, LogOut, MapPin, Package, ReceiptText, Network } from "lucide-react";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import type { AdminSession } from "@/lib/admin-auth";
@@ -13,6 +13,7 @@ const navItems = [
   { href: "/admin/sales", label: "Sales", icon: ReceiptText },
   { href: "/admin/analytics", label: "Analytics", icon: BarChart3 },
   { href: "/admin/map-locations", label: "Map Locations", icon: MapPin },
+  { href: "/admin/featured-businesses", label: "Featured Businesses", icon: Network },
 ];
 
 export function AdminShell({

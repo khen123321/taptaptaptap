@@ -9,7 +9,7 @@ type ButtonProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
 
 const variants: Record<ButtonVariant, string> = {
   primary:
-    "border-[var(--accent)] bg-[var(--accent)] text-[var(--button-primary-text)] shadow-[0_0_28px_rgba(0,168,192,0.18)] hover:bg-[var(--accent-hover)]",
+    "border-[var(--accent)] bg-[var(--accent)] text-[var(--button-primary-text)] hover:bg-[var(--accent-hover)]",
   secondary:
     "theme-border bg-[var(--surface)] text-[var(--text-primary)] hover:border-[var(--accent)] hover:bg-[var(--accent-soft)]",
   ghost:

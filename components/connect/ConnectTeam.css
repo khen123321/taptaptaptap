@@ -1,0 +1,46 @@
+.team-page {
+  background: radial-gradient(ellipse at 50% 12%, rgb(0 168 192 / 10%), transparent 55%), var(--background);
+}
+
+.team-selector { position: relative; isolation: isolate; }
+.team-selector::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc((100% - 1rem) / 3);
+  border-radius: 0.375rem;
+  background: var(--accent);
+  transform: translateX(calc(var(--active-role) * (100% + 0.5rem)));
+  transition: transform 350ms ease;
+}
+.team-profile { min-height: 36rem; animation: team-enter 400ms ease-out both; }
+.team-photo-border rect {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: team-border 3.5s ease-in-out both;
+  filter: drop-shadow(0 0 2px rgb(0 168 192 / 45%));
+}
+@keyframes team-border {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+.team-photo { animation: team-detail 350ms ease-out both; }
+.team-name { animation: team-detail 350ms 40ms ease-out both; }
+.team-description { animation: team-detail 350ms 80ms ease-out both; }
+.team-contacts { animation: team-detail 350ms 120ms ease-out both; }
+@keyframes team-enter {
+  from { opacity: 0; transform: translateX(calc(var(--direction) * 12px)); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes team-detail {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .team-photo-border rect { animation: none; }
+  .team-selector::before { transition: none; }
+  .team-profile, .team-photo, .team-name, .team-description, .team-contacts { animation: none; }
+}

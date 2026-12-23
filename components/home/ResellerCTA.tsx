@@ -55,10 +55,10 @@ export function ResellerCTA({
           className="max-w-3xl p-5 sm:p-7"
         >
           <div className="-mt-6 pr-10 sm:mt-0">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] theme-accent">
+            <p className="text-sm font-semibold theme-accent">
               Reseller Program
             </p>
-            <h2 id={titleId} className="mt-3 text-2xl font-black tracking-normal theme-text sm:text-3xl">
+            <h2 id={titleId} className="mt-3 text-2xl font-bold tracking-normal theme-text sm:text-3xl">
               Become a TapTapTap Reseller
             </h2>
             <p id={descriptionId} className="mt-4 max-w-2xl text-sm leading-6 theme-text-secondary sm:text-base sm:leading-7">
@@ -121,7 +121,7 @@ function ContactOption({
       <div className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]">
         {icon}
       </div>
-      <h3 className="mt-4 text-lg font-black theme-text">{title}</h3>
+      <h3 className="mt-4 text-lg font-bold theme-text">{title}</h3>
       <p className="mt-2 flex-1 text-sm leading-6 theme-text-secondary">
         {description}
       </p>

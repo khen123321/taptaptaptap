@@ -1,5 +1,7 @@
 "use client";
 
+import { restoreDialogFocus } from "@/components/ui/Modal";
+
 import { useRouter } from "next/navigation";
 import { Fragment, useState, type FormEvent } from "react";
 import { AdminButton, AdminEmptyState, AdminStatusBadge, adminFieldClass } from "@/components/admin/AdminUI";
@@ -448,6 +450,7 @@ export function SalesManager({ sales, products }: SalesManagerProps) {
         <div
           className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto px-4 py-8"
           style={{ background: "var(--overlay)" }}
+          ref={restoreDialogFocus}
           role="dialog"
           aria-modal="true"
           aria-labelledby="edit-sale-title"
@@ -641,6 +644,7 @@ export function SalesManager({ sales, products }: SalesManagerProps) {
         <div
           className="fixed inset-0 z-[100] flex items-center justify-center px-4"
           style={{ background: "var(--overlay)" }}
+          ref={restoreDialogFocus}
           role="dialog"
           aria-modal="true"
           aria-labelledby="reset-sales-title"
@@ -688,6 +692,7 @@ export function SalesManager({ sales, products }: SalesManagerProps) {
         <div
           className="fixed inset-0 z-[100] flex items-center justify-center px-4"
           style={{ background: "var(--overlay)" }}
+          ref={restoreDialogFocus}
           role="dialog"
           aria-modal="true"
           aria-labelledby="cancel-sale-title"
@@ -726,6 +731,7 @@ export function SalesManager({ sales, products }: SalesManagerProps) {
         <div
           className="fixed inset-0 z-[100] flex items-center justify-center px-4"
           style={{ background: "var(--overlay)" }}
+          ref={restoreDialogFocus}
           role="dialog"
           aria-modal="true"
           aria-labelledby="delete-sale-title"
@@ -769,6 +775,7 @@ export function SalesManager({ sales, products }: SalesManagerProps) {
         <div
           className="fixed inset-0 z-[100] flex items-center justify-center px-4"
           style={{ background: "var(--overlay)" }}
+          ref={restoreDialogFocus}
           role="dialog"
           aria-modal="true"
           aria-labelledby="complete-sale-title"

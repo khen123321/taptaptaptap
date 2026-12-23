@@ -10,19 +10,46 @@ const reassurance = [
 ];
 
 export function Hero() {
+  const showcase = (
+    <span className="hero-showcase relative block">
+    <span className="hero-dark-aura pointer-events-none absolute inset-0" aria-hidden="true" />
+    <Image
+      src="/images/taptaptap-hero.webp"
+      alt="TapTapTap NFC product showcase"
+      width={1254}
+      height={1254}
+      priority
+      sizes="(min-width: 1024px) 46vw, (min-width: 640px) 520px, 100vw"
+      className="hero-showcase-light h-auto w-full object-contain"
+      style={{
+        maskImage: "linear-gradient(to right, transparent, black 6%, black 94%, transparent), linear-gradient(to bottom, transparent, black 6%, black 94%, transparent)",
+        maskComposite: "intersect",
+      }}
+    />
+    <Image
+      src="/images/taptaptap-hero-dark.webp"
+      alt="TapTapTap NFC product showcase"
+      width={1254}
+      height={1254}
+      priority
+      sizes="(min-width: 1024px) 46vw, (min-width: 640px) 520px, 100vw"
+      className="hero-showcase-dark absolute inset-0 h-full w-full object-contain"
+    />
+    </span>
+  );
   return (
     <section
       id="home"
-      className="relative overflow-hidden theme-section px-4 pb-14 pt-24 sm:px-6 sm:pb-20 sm:pt-28 lg:px-8 lg:pt-32"
+      className="relative flex flex-1 flex-col justify-center overflow-hidden theme-section px-4 py-10 sm:px-6 sm:py-14 lg:px-8"
     >
       <div className="absolute inset-0 theme-hero-glow" />
       <div className="relative mx-auto grid max-w-7xl items-center gap-9 lg:grid-cols-[1fr_0.92fr] lg:gap-12">
         <div>
-          <p className="mb-4 inline-flex items-center gap-2 rounded-md border px-3 py-2 text-[0.7rem] font-bold uppercase tracking-[0.18em] theme-accent-bg sm:mb-5 sm:text-xs sm:tracking-[0.22em]">
+          <p className="mb-4 inline-flex items-center gap-2 rounded-md border px-3 py-2 text-sm font-semibold theme-accent-bg sm:mb-5">
             <Nfc className="h-4 w-4" aria-hidden />
             Smart NFC Solutions
           </p>
-          <h1 className="max-w-3xl text-[clamp(3rem,14vw,3.625rem)] font-black leading-[1.02] tracking-normal theme-text sm:text-6xl lg:text-7xl">
+          <h1 className="max-w-3xl text-[2.625rem] font-extrabold leading-[1.06] theme-text sm:text-5xl lg:text-6xl">
             One <span className="theme-accent">Tap</span>.
             <br />
             Instant Connection.
@@ -31,6 +58,7 @@ export function Hero() {
             Let customers instantly review, follow, order, or connect with your
             business — with just one tap.
           </p>
+          <div className="relative mx-auto w-full max-w-[520px] lg:hidden">{showcase}</div>
           <div className="mt-7 flex max-w-xl flex-col gap-3 sm:mt-8">
             <div className="flex flex-col gap-3 sm:flex-row">
               <Button
@@ -60,21 +88,8 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="relative mx-auto w-full max-w-[520px] lg:max-w-[620px]">
-          <div className="absolute left-1/2 top-1/2 h-56 w-56 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#00A8C0]/20 bg-[#00A8C0]/10 blur-3xl sm:h-72 sm:w-72" />
-          <div className="relative overflow-hidden rounded-lg border p-2 theme-media-frame">
-            <div className="relative aspect-[1672/941] overflow-hidden rounded-md bg-black">
-              <Image
-                src="/images/hero/taptaptap-hero-phone-nfc.png"
-                alt="Hand holding a smartphone near a TapTapTap NFC sign"
-                fill
-                priority
-                sizes="(min-width: 1024px) 46vw, 100vw"
-                className="object-contain"
-              />
-            </div>
-            <div className="pointer-events-none absolute inset-0 rounded-lg ring-1 ring-[#00A8C0]/15" />
-          </div>
+        <div className="relative mx-auto hidden w-full max-w-[520px] lg:block lg:max-w-[620px]">
+          {showcase}
         </div>
       </div>
     </section>

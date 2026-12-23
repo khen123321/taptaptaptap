@@ -1,5 +1,7 @@
 "use client";
 
+import { restoreDialogFocus } from "@/components/ui/Modal";
+
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import type { ProductStatus } from "@/types/database";
@@ -72,6 +74,7 @@ export function ProductStatusActions({
         <div
           className="fixed inset-0 z-[100] flex items-center justify-center px-4"
           style={{ background: "var(--overlay)" }}
+          ref={restoreDialogFocus}
           role="dialog"
           aria-modal="true"
           aria-labelledby="product-action-title"

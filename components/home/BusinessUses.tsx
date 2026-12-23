@@ -27,7 +27,7 @@ export function BusinessUses() {
   const loopItems = [...uses, ...uses];
 
   return (
-    <section id="business" className="section-spacing theme-section-alt px-4 sm:px-6 lg:px-8">
+    <section id="business" className="section-spacing scroll-mt-20 theme-section-alt px-4 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <SectionHeading title="Made for businesses like yours." />
         <div className="business-marquee section-content-gap mx-auto max-w-7xl overflow-hidden">
@@ -38,7 +38,7 @@ export function BusinessUses() {
             {loopItems.map(({ label, icon: Icon }, index) => (
               <div
                 key={`${label}-${index}`}
-                className="inline-flex min-h-14 w-[190px] shrink-0 items-center gap-2 rounded-md border px-4 py-3 text-sm font-semibold theme-card sm:w-[220px] lg:w-[250px]"
+                className="inline-flex min-h-14 w-[190px] shrink-0 items-center gap-2 rounded-md border px-4 py-3 text-sm font-medium theme-card sm:w-[220px] lg:w-[250px]"
                 aria-hidden={index >= uses.length}
               >
                 <Icon className="h-4 w-4 shrink-0 theme-accent" aria-hidden />

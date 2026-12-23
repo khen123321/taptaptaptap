@@ -162,7 +162,7 @@ export default async function AdminSalesPage({
           <section className="rounded-lg border border-yellow-400/40 bg-yellow-500/10 p-5">
             <h2 className="text-lg font-black text-yellow-200">Sales data could not be loaded.</h2>
             <p className="mt-2 text-sm leading-6 text-yellow-100/90">
-              The sales page is available, but the sales query failed. Check the server logs for the exact Supabase error.
+              The sales query failed. Check the server logs for the database error.
             </p>
           </section>
         )}
