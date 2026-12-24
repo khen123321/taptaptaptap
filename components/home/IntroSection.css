@@ -1,0 +1,15 @@
+.swipe-hint {
+  opacity: 0;
+  animation: swipe-hint 4s ease-in-out infinite;
+}
+
+@keyframes swipe-hint {
+  0%, 5%, 35%, 100% { opacity: 0; transform: translateX(0); }
+  10% { opacity: 1; transform: translateX(0); }
+  15%, 25% { opacity: 1; transform: translateX(-4px); }
+  20%, 30% { opacity: 1; transform: translateX(2px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swipe-hint { display: none; animation: none; }
+}

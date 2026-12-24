@@ -1,0 +1,32 @@
+-- DEFERRED test specification, NOT a deployable migration.
+-- Run only after approved identity/grants are implemented in a disposable PG18
+-- database. The stub identity intentionally makes these tests impossible today.
+-- Supply synthetic fixture UUIDs and verified sessions through the future harness.
+-- Do not grant reset_all_sales_data or internal helpers to application roles.
+--
+-- Case                         Setup / expected assertion
+-- Deleted pending              Create pending, soft-delete, attempt completion
+--                              and cancellation. Both reject; stock, payments,
+--                              movements and expenses unchanged.
+-- Missing identity             Call mutation and replay with no verified subject
+--                              and a valid admin UUID. Both deny, no result.
+-- Mismatched identity          Subject B, actor A: deny even for an existing key.
+-- Replay                       Submit identical normalized request twice; one
+--                              sale, one payment, one stock deduction. Change
+--                              current product price between calls; same result.
+-- Equal-price substitution     Reuse key with different product of equal price:
+--                              reject, no new sale or movement.
+-- Notes only                   Edit completed notes with full current payment and
+--                              expense fields; preserve snapshots and stock.
+-- Last unit                    Two independent transactions complete sales for
+--                              the last unit concurrently. Exactly one commits;
+--                              the other rejects, stock = 0, one deduction.
+-- Restore once                 Concurrent cancel/delete attempts lock the same
+--                              completed sale. Exactly one restore movement;
+--                              repeat requests do not increase stock.
+-- Reset access                 As application role, attempt reset and internal
+--                              helper execution; permission denied, no changes.
+--
+-- Assert exact ledger deltas, payment amounts, expense totals and row counts
+-- after each case. Use separate sessions with a barrier for concurrency; a
+-- single transaction cannot validate the lock behavior.

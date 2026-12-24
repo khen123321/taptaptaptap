@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { MapPin } from "lucide-react";
 import type { FeaturedBusiness } from "@/lib/featured-businesses";
+import { CroppedLogo } from "@/components/ui/CroppedLogo";
 import "./FeaturedBusinessNetwork.css";
 
 type Partner = FeaturedBusiness & { logoUrl: string };
@@ -106,19 +108,22 @@ export function FeaturedBusinessNetwork({ partners }: { partners: Partner[] }) {
             onMouseEnter={() => { if (!pinned) setSelected(p.id); }}
             onFocus={() => { if (!pinned) setSelected(p.id); }}
             onClick={() => { if (pinned === p.id) close(); else { setPinned(p.id); setSelected(p.id); } }}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={p.logoUrl} alt="" />
+            <CroppedLogo src={p.logoUrl} crop={p.logo_crop ?? undefined} />
           </button>)}
           {active && point && <div id="business-network-details" className="business-network-popover"
-            style={{ left: point.x > 50 ? undefined : `min(${point.x + nodeSize / 2}%, 55%)`,
-              right: point.x > 50 ? `min(${100 - point.x + nodeSize / 2}%, 55%)` : undefined,
-              top: `clamp(24%, ${point.y}%, 76%)` }}>
-            <h3 className="font-semibold theme-text">{active.name}</h3>
-            <p className="text-sm theme-text-secondary">{active.description}</p>
-            <p className="text-sm theme-text-muted">{active.location}</p>
-            {active.website_url && <a className="text-sm font-semibold theme-accent underline" href={active.website_url}
-              target="_blank" rel="noopener noreferrer">Visit website or social page</a>}
-            {pinned && <button type="button" className="text-sm theme-text-muted" onClick={close}>Close</button>}
+            style={{ left: `clamp(12%, ${point.x}%, 88%)`, top: `clamp(14%, ${point.y}%, 86%)` }}>
+            <div className="business-network-popover-heading">
+              <div className="business-network-popover-logo">
+                <CroppedLogo src={active.logoUrl} crop={active.logo_crop ?? undefined} />
+              </div>
+              <h3 className="font-semibold theme-text">{active.name}</h3>
+            </div>
+            <p className="business-network-popover-location text-sm theme-text-muted">
+              <MapPin aria-hidden="true" />
+              <span>{active.location}</span>
+            </p>
+            {active.website_url && <a className="business-network-popover-link text-sm font-semibold theme-accent" href={active.website_url}
+              target="_blank" rel="noopener noreferrer">Visit website or social page <span aria-hidden="true">↗</span></a>}
           </div>}
         </div>
       </div>

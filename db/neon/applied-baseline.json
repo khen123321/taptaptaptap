@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "logicalName": "0001_baseline.sql",
+  "reviewCandidateSha256": "eb8ce2d1d9c2b3e269a3ffcc25946ce70bc24b6482460f7832cfd9c886df0122",
+  "status": "reported-applied-not-verified",
+  "executionAllowed": false,
+  "reportedApplied": [
+    {
+      "version": 2,
+      "name": "0002_identity_prerequisites.sql",
+      "status": "owner-reported-applied",
+      "databaseChecksum": null
+    }
+  ]
+}

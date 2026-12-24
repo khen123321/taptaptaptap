@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { BrandLogo } from "@/components/branding/BrandLogo";
 import Link from "next/link";
 
 const facebookUrl = "https://www.facebook.com/profile.php?id=61592859069891";
@@ -49,15 +49,7 @@ export function Footer() {
         <div className="grid gap-10 lg:grid-cols-[1.4fr_2fr]">
           <div>
             <div className="flex items-center gap-3">
-              <span className="brand-logo brand-logo-footer">
-                <Image
-                  src="/images/branding/taptaptap-logo-dark.jpg"
-                  alt="TapTapTap"
-                  fill
-                  sizes="48px"
-                  className="brand-logo-image brand-logo-dark"
-                />
-              </span>
+              <BrandLogo darkOnly className="brand-logo-footer" />
               <span className="text-lg font-bold text-white">TapTapTap</span>
             </div>
             <a

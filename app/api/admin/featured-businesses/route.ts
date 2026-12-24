@@ -3,6 +3,7 @@ import { getAdminAccess } from "@/lib/admin-auth";
 import { createSupabaseSecretClient } from "@/lib/supabase/server";
 import sharp from "sharp";
 import { revalidatePath } from "next/cache";
+import { parseLogoCrop } from "@/lib/logo-crop";
 
 export const runtime = "nodejs";
 
@@ -26,6 +27,21 @@ export async function POST(request: Request) {
       return NextResponse.json({ ok: true });
     }
     if (action !== "save") return NextResponse.json({ error: "Invalid action." }, { status: 400 });
+    let crop: ReturnType<typeof parseLogoCrop> = null;
+    if (form.has("logo_crop")) {
+      try { crop = parseLogoCrop(JSON.parse(String(form.get("logo_crop")))); } catch { /* invalid JSON */ }
+      if (!crop) return NextResponse.json({ error: "Invalid logo adjustment." }, { status: 400 });
+      // Check before uploading: older databases cannot persist crop settings.
+      const { error: schemaError } = await client.from("featured_businesses").select("logo_crop").limit(0);
+      if (schemaError) {
+        console.error("Featured business crop schema check failed", { code: schemaError.code });
+        return NextResponse.json({
+          error: schemaError.code === "PGRST204" || schemaError.code === "42703"
+            ? "Logo adjustments require the pending database migration. Your form has not been saved."
+            : "Could not verify logo settings. Please try again.",
+        }, { status: 503 });
+      }
+    }
     const name = String(form.get("name") ?? "").trim();
     const description = String(form.get("description") ?? "").trim();
     const location = String(form.get("location") ?? "").trim();
@@ -47,24 +63,32 @@ export async function POST(request: Request) {
       if (file.size > 5 * 1024 * 1024 || !["image/png", "image/jpeg", "image/webp"].includes(file.type))
         return NextResponse.json({ error: "Use a PNG, JPEG or WebP under 5 MB." }, { status: 400 });
       const bytes = await sharp(Buffer.from(await file.arrayBuffer()), { limitInputPixels: 25000000 })
-        .rotate().resize(384, 384, { fit: "inside", withoutEnlargement: true }).webp({ quality: 82 }).toBuffer();
+        .rotate().webp({ lossless: true }).toBuffer();
+      if (bytes.length > 1024 * 1024)
+        return NextResponse.json({ error: "The lossless WebP exceeds the 1 MB storage limit. Please use a smaller image." }, { status: 400 });
       logoPath = `featured/${crypto.randomUUID()}.webp`;
       const { error } = await client.storage.from("featured-business-logos").upload(logoPath, bytes, { contentType: "image/webp" });
-      if (error) throw Error();
+      if (error) {
+        console.error("Featured logo upload failed", { status: error.statusCode });
+        return NextResponse.json({ error: "Logo upload failed. Please try again." }, { status: 502 });
+      }
     }
     if (!logoPath) return NextResponse.json({ error: "A logo is required." }, { status: 400 });
     const row = { name, description, location, website_url: website || null, logo_path: logoPath,
+      ...(crop ? { logo_crop: crop } : {}),
       is_visible: form.get("is_visible") === "on", display_order: order };
     const { error } = id ? await client.from("featured_businesses").update(row).eq("id", id)
       : await client.from("featured_businesses").insert(row);
     if (error) {
+      console.error("Featured business write failed", { code: error.code });
       if (logoPath !== previousPath) await client.storage.from("featured-business-logos").remove([logoPath]);
       throw Error();
     }
     if (previousPath && previousPath !== logoPath) await client.storage.from("featured-business-logos").remove([previousPath]);
     revalidatePath("/");
     return NextResponse.json({ ok: true });
-  } catch {
+  } catch (error) {
+    console.error("Featured business processing failed", { type: error instanceof Error ? error.name : "unknown" });
     return NextResponse.json({ error: "Could not save the business or process its logo." }, { status: 500 });
   }
 }

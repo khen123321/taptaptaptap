@@ -1,0 +1,417 @@
+{
+  "source_url": "https://www.taptaptap.shop/",
+  "captured_on": "2026-12-22",
+  "section": "TapTapTap Across the Philippines",
+  "svg_viewBox": "80 28 480 824",
+  "position_units": "Original SVG user coordinates for the marker group translate(x y). These values are not longitude or latitude.",
+  "markers": [
+    {
+      "city_name": "Alaminos City",
+      "province_name": "Pangasinan",
+      "display_count": 1,
+      "is_visible": true,
+      "svg_x": 231.28449755623421,
+      "svg_y": 273.228564755005
+    },
+    {
+      "city_name": "Bacolod",
+      "province_name": "Lanao del Norte",
+      "display_count": 1,
+      "is_visible": true,
+      "svg_x": 432.1080166779513,
+      "svg_y": 670.0086679048683
+    },
+    {
+      "city_name": "Balamban",
+      "province_name": "Cebu",
+      "display_count": 3,
+      "is_visible": true,
+      "svg_x": 419.6566012443034,
+      "svg_y": 554.3276266048481
+    },
+    {
+      "city_name": "Balungao",
+      "province_name": "Pangasinan",
+      "display_count": 1,
+      "is_visible": true,
+      "svg_x": 266.7859532458656,
+      "svg_y": 286.21129003848955
+    },
+    {
+      "city_name": "Bayawan City",
+      "province_name": "Negros Oriental",
+      "display_count": 2,
+      "is_visible": true,
+      "svg_x": 371.77370195209767,
+      "svg_y": 602.6533171654124
+    },
+    {
+      "city_name": "Butuan City",
+      "province_name": "Agusan del Norte",
+      "display_count": 4,
+      "is_visible": true,
+      "svg_x": 507.13815158766386,
+      "svg_y": 630.4940723134367
+    },
+    {
+      "city_name": "Cabadbaran City",
+      "province_name": "Agusan del Norte",
+      "display_count": 3,
+      "is_visible": true,
+      "svg_x": 512.7451218584908,
+      "svg_y": 620.7521685071343
+    },
+    {
+      "city_name": "Cagayan de Oro City",
+      "province_name": "Misamis Oriental",
+      "display_count": 59,
+      "is_visible": true,
+      "svg_x": 462.0754989325745,
+      "svg_y": 654.9569385561524
+    },
+    {
+      "city_name": "Calasiao",
+      "province_name": "Pangasinan",
+      "display_count": 1,
+      "is_visible": true,
+      "svg_x": 250.2096710958121,
+      "svg_y": 281.0835598636886
+    },
+    {
+      "city_name": "Camalig",
+      "province_name": "Albay",
+      "display_count": 2,
+      "is_visible": true,
+      "svg_x": 412.7723847076198,
+      "svg_y": 422.59070315143197
+    },
+    {
+      "city_name": "Carcar City",
+      "province_name": "Cebu",
+      "display_count": 8,
+      "is_visible": true,
+      "svg_x": 412.4160788208286,
+      "svg_y": 572.3839295191704
+    },
+    {
+      "city_name": "Cebu City",
+      "province_name": "Cebu",
+      "display_count": 6,
+      "is_visible": true,
+      "svg_x": 425.05638348520546,
+      "svg_y": 562.6447035859211
+    },
+    {
+      "city_name": "Claveria",
+      "province_name": "Misamis Oriental",
+      "display_count": 7,
+      "is_visible": true,
+      "svg_x": 479.89768631571485,
+      "svg_y": 644.3279645058814
+    },
+    {
+      "city_name": "Cordova",
+      "province_name": "Cebu",
+      "display_count": 7,
+      "is_visible": true,
+      "svg_x": 428.25500366667967,
+      "svg_y": 565.4606358720074
+    },
+    {
+      "city_name": "Dapitan City",
+      "province_name": "Zamboanga del Norte",
+      "display_count": 1,
+      "is_visible": true,
+      "svg_x": 403.12083432173944,
+      "svg_y": 648.0924093454329
+    },
+    {
+      "city_name": "Davao City",
+      "province_name": "Davao del Sur",
+      "display_count": 14,
+      "is_visible": true,
+      "svg_x": 502.9081039685604,
+      "svg_y": 717.6142089751087
+    },
+    {
+      "city_name": "Digos City",
+      "province_name": "Davao del Sur",
+      "display_count": 2,
+      "is_visible": true,
+      "svg_x": 496.0325161339369,
+      "svg_y": 735.033376463754
+    },
+    {
+      "city_name": "Dipolog City",
+      "province_name": "Zamboanga del Norte",
+      "display_count": 6,
+      "is_visible": true,
+      "svg_x": 398.38496623704583,
+      "svg_y": 652.4453911737713
+    },
+    {
+      "city_name": "Don Carlos",
+      "province_name": "Bukidnon",
+      "display_count": 3,
+      "is_visible": true,
+      "svg_x": 476.57836348588273,
+      "svg_y": 692.7314125654697
+    },
+    {
+      "city_name": "Dumaguete City",
+      "province_name": "Negros Oriental",
+      "display_count": 2,
+      "is_visible": true,
+      "svg_x": 395.23469654125216,
+      "svg_y": 612.8596335854652
+    },
+    {
+      "city_name": "General Santos City",
+      "province_name": "South Cotabato",
+      "display_count": 4,
+      "is_visible": true,
+      "svg_x": 488.8393523913086,
+      "svg_y": 770.8890056597821
+    },
+    {
+      "city_name": "Gitagum",
+      "province_name": "Misamis Oriental",
+      "display_count": 1,
+      "is_visible": true,
+      "svg_x": 450.5589091456758,
+      "svg_y": 649.6953147286952
+    },
+    {
+      "city_name": "Iligan City",
+      "province_name": "Lanao del Norte",
+      "display_count": 9,
+      "is_visible": true,
+      "svg_x": 442.89895245769463,
+      "svg_y": 666.1742512342433
+    },
+    {
+      "city_name": "Isulan",
+      "province_name": "Sultan Kudarat",
+      "display_count": 1,
+      "is_visible": true,
+      "svg_x": 452.8347541091404,
+      "svg_y": 746.3166441633387
+    },
+    {
+      "city_name": "Kabacan",
+      "province_name": "Cotabato",
+      "display_count": 2,
+      "is_visible": true,
+      "svg_x": 472.7743952236769,
+      "svg_y": 720.5679029527058
+    },
+    {
+      "city_name": "Kibawe",
+      "province_name": "Bukidnon",
+      "display_count": 3,
+      "is_visible": true,
+      "svg_x": 480.65805349207716,
+      "svg_y": 701.2160053830881
+    },
+    {
+      "city_name": "Las Pinas City",
+      "province_name": "Metro Manila",
+      "display_count": 3,
+      "is_visible": true,
+      "svg_x": 281.6661995386976,
+      "svg_y": 357.89651355364015
+    },
+    {
+      "city_name": "Las Piñas City",
+      "province_name": "Metro Manila",
+      "display_count": 1,
+      "is_visible": true,
+      "svg_x": 281.7310139846314,
+      "svg_y": 358.05083838588695
+    },
+    {
+      "city_name": "M'Lang",
+      "province_name": "Cotabato",
+      "display_count": 1,
+      "is_visible": true,
+      "svg_x": 475.48871710446997,
+      "svg_y": 730.0120173574524
+    },
+    {
+      "city_name": "Makati City",
+      "province_name": "Metro Manila",
+      "display_count": 5,
+      "is_visible": true,
+      "svg_x": 283.17870191129623,
+      "svg_y": 352.4316689155958
+    },
+    {
+      "city_name": "Malaybalay City",
+      "province_name": "Bukidnon",
+      "display_count": 5,
+      "is_visible": true,
+      "svg_x": 489.4104336150084,
+      "svg_y": 669.5596778562942
+    },
+    {
+      "city_name": "Malolos City",
+      "province_name": "Bulacan",
+      "display_count": 3,
+      "is_visible": true,
+      "svg_x": 273.2458756743541,
+      "svg_y": 338.64047392127605
+    },
+    {
+      "city_name": "Mandaluyong City",
+      "province_name": "Metro Manila",
+      "display_count": 1,
+      "is_visible": true,
+      "svg_x": 283.7489896911283,
+      "svg_y": 351.2067899449997
+    },
+    {
+      "city_name": "Mati City",
+      "province_name": "Davao Oriental",
+      "display_count": 2,
+      "is_visible": true,
+      "svg_x": 540.9631099753138,
+      "svg_y": 735.4398180849284
+    },
+    {
+      "city_name": "Nabunturan",
+      "province_name": "Davao de Oro",
+      "display_count": 1,
+      "is_visible": true,
+      "svg_x": 530.032577665116,
+      "svg_y": 699.8264868099666
+    },
+    {
+      "city_name": "Navotas City",
+      "province_name": "Metro Manila",
+      "display_count": 2,
+      "is_visible": true,
+      "svg_x": 279.0775889206766,
+      "svg_y": 346.87756184244734
+    },
+    {
+      "city_name": "Ormoc City",
+      "province_name": "Leyte",
+      "display_count": 5,
+      "is_visible": true,
+      "svg_x": 463.1647981822953,
+      "svg_y": 526.0227563845237
+    },
+    {
+      "city_name": "Ozamiz City",
+      "province_name": "Misamis Occidental",
+      "display_count": 2,
+      "is_visible": true,
+      "svg_x": 419.6594278880816,
+      "svg_y": 669.7457900334864
+    },
+    {
+      "city_name": "Pagadian City",
+      "province_name": "Zamboanga del Sur",
+      "display_count": 4,
+      "is_visible": true,
+      "svg_x": 398.35898095038226,
+      "svg_y": 683.2033418814835
+    },
+    {
+      "city_name": "Panabo City",
+      "province_name": "Davao del Norte",
+      "display_count": 1,
+      "is_visible": true,
+      "svg_x": 510.3850230743368,
+      "svg_y": 710.6881382744091
+    },
+    {
+      "city_name": "Pasig City",
+      "province_name": "Metro Manila",
+      "display_count": 5,
+      "is_visible": true,
+      "svg_x": 286.18882958397563,
+      "svg_y": 351.35556067017336
+    },
+    {
+      "city_name": "Puerto Galera",
+      "province_name": "Oriental Mindoro",
+      "display_count": 2,
+      "is_visible": true,
+      "svg_x": 279.3557901767515,
+      "svg_y": 405.94464753127215
+    },
+    {
+      "city_name": "Puerto Princesa City",
+      "province_name": "Palawan",
+      "display_count": 2,
+      "is_visible": true,
+      "svg_x": 170.25676248034586,
+      "svg_y": 590.0135579936947
+    },
+    {
+      "city_name": "Quezon City",
+      "province_name": "Metro Manila",
+      "display_count": 7,
+      "is_visible": true,
+      "svg_x": 284.1357935765799,
+      "svg_y": 346.4163725944091
+    },
+    {
+      "city_name": "Rosales",
+      "province_name": "Pangasinan",
+      "display_count": 3,
+      "is_visible": true,
+      "svg_x": 264.0174788211093,
+      "svg_y": 287.2788687623355
+    },
+    {
+      "city_name": "Sibulan",
+      "province_name": "Negros Oriental",
+      "display_count": 1,
+      "is_visible": true,
+      "svg_x": 389.2589732329616,
+      "svg_y": 610.4760786169752
+    },
+    {
+      "city_name": "Surigao City",
+      "province_name": "Surigao del Norte",
+      "display_count": 6,
+      "is_visible": true,
+      "svg_x": 507.19706479483256,
+      "svg_y": 589.3920434941612
+    },
+    {
+      "city_name": "Tagum City",
+      "province_name": "Davao del Norte",
+      "display_count": 4,
+      "is_visible": true,
+      "svg_x": 519.7932341440746,
+      "svg_y": 705.6850779673038
+    },
+    {
+      "city_name": "Urdaneta City",
+      "province_name": "Pangasinan",
+      "display_count": 4,
+      "is_visible": true,
+      "svg_x": 260.13679445495546,
+      "svg_y": 282.22448255504514
+    },
+    {
+      "city_name": "Valencia City",
+      "province_name": "Bukidnon",
+      "display_count": 5,
+      "is_visible": true,
+      "svg_x": 484.3207391556106,
+      "svg_y": 681.8352958830286
+    },
+    {
+      "city_name": "Valenzuela City",
+      "province_name": "Metro Manila",
+      "display_count": 3,
+      "is_visible": true,
+      "svg_x": 281.1256659039004,
+      "svg_y": 345.17165752712316
+    }
+  ]
+}
