@@ -2,12 +2,14 @@
 
 import Image from "next/image";
 import {
-  ArrowDown,
   ArrowRight,
   CalendarDays,
+  ChevronLeft,
+  ChevronRight,
   ClipboardList,
   CreditCard,
   Globe,
+  Hand,
   MapPin,
   MessageCircle,
   Phone,
@@ -16,8 +18,9 @@ import {
   UtensilsCrossed,
   Wifi,
 } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import "./IntroSection.css";
 
 const steps = [
   {
@@ -66,6 +69,9 @@ const destinationRows = [
 ];
 
 export function IntroSection() {
+  const [hasSwiped, setHasSwiped] = useState(false);
+  const touchStartX = useRef<number | null>(null);
+
   return (
     <section className="section-spacing theme-section px-4 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
@@ -74,10 +80,22 @@ export function IntroSection() {
           description="Tap your phone, open the link, and connect instantly. No app needed."
         />
 
-        <div className="section-content-gap mx-auto grid max-w-6xl gap-4 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)] lg:items-stretch">
-          {steps.map((step, index) => (
-            <StepWithArrow key={step.number} step={step} showArrow={index < steps.length - 1} />
-          ))}
+        <div className="section-content-gap relative mx-auto max-w-6xl">
+          <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)] lg:items-stretch lg:overflow-visible"
+            tabIndex={0} role="region" aria-label="How NFC works steps"
+            onScroll={event => { if (Math.abs(event.currentTarget.scrollLeft) > 8) setHasSwiped(true); }}
+            onTouchStart={event => { touchStartX.current = event.touches[0].clientX; }}
+            onTouchEnd={event => {
+              if (touchStartX.current !== null && Math.abs(event.changedTouches[0].clientX - touchStartX.current) > 30) setHasSwiped(true);
+              touchStartX.current = null;
+            }} onTouchCancel={() => { touchStartX.current = null; }}>
+            {steps.map((step, index) => (
+              <StepWithArrow key={step.number} step={step} showArrow={index < steps.length - 1} />
+            ))}
+          </div>
+          {!hasSwiped && <div className="swipe-hint pointer-events-none absolute right-3 top-3 flex items-center gap-1 rounded-full border border-[var(--accent)]/30 bg-[var(--surface)]/90 px-2 py-1 theme-accent lg:hidden" aria-hidden="true">
+            <ChevronLeft className="h-3 w-3" /><Hand className="h-4 w-4" /><ChevronRight className="h-3 w-3" />
+          </div>}
         </div>
 
         <div className="mx-auto mt-10 max-w-7xl text-center">
@@ -160,9 +178,6 @@ function StepWithArrow({
           <div className="hidden items-center justify-center lg:flex" aria-hidden>
             <ArrowRight className="h-5 w-5 theme-accent" />
           </div>
-          <div className="flex items-center justify-center py-1 lg:hidden" aria-hidden>
-            <ArrowDown className="h-5 w-5 theme-accent" />
-          </div>
         </>
       ) : null}
     </>
@@ -171,7 +186,7 @@ function StepWithArrow({
 
 function StepCard({ step }: { step: (typeof steps)[number] }) {
   return (
-    <article className="h-full min-w-0 rounded-lg border p-3 theme-card shadow-[0_8px_24px_rgba(10,17,20,0.07)]">
+    <article className="h-full min-w-0 basis-[88%] shrink-0 snap-start rounded-lg border p-3 theme-card shadow-[0_8px_24px_rgba(10,17,20,0.07)] lg:basis-auto">
       <StepImage src={step.image} alt={step.alt} />
       <div className="px-2 pb-3 pt-5">
         <p className="text-sm font-semibold theme-accent">

@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { BrandLogo } from "@/components/branding/BrandLogo";
 import Link from "next/link";
 import { Menu, ShoppingBag, X } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -66,24 +66,7 @@ export function Navbar() {
           className="flex items-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00A8C0]"
           onClick={() => setOpen(false)}
         >
-          <span className="brand-logo brand-logo-theme">
-            <Image
-              src="/images/branding/taptaptap-logo-light.jpg"
-              alt="TapTapTap"
-              fill
-              sizes="48px"
-              priority
-              className="brand-logo-image brand-logo-light"
-            />
-            <Image
-              src="/images/branding/taptaptap-logo-dark.jpg"
-              alt="TapTapTap"
-              fill
-              sizes="48px"
-              priority
-              className="brand-logo-image brand-logo-dark"
-            />
-          </span>
+          <BrandLogo priority />
         </Link>
 
         <div className="hidden items-center gap-7 lg:flex">

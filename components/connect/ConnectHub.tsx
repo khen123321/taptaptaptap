@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { BrandLogo } from "@/components/branding/BrandLogo";
 import Link from "next/link";
 import { ArrowUpRight, BadgeCheck, ChevronRight, Globe2, Mail, MessageCircle, PackageCheck, Sparkles, ThumbsUp, Users } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
@@ -37,24 +37,7 @@ export function ConnectHub() {
             className="inline-flex items-center gap-3 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
             aria-label="Go to TapTapTap homepage"
           >
-            <span className="brand-logo brand-logo-theme h-11 w-11 sm:h-12 sm:w-12">
-              <Image
-                src="/images/branding/taptaptap-logo-light.jpg"
-                alt="TapTapTap"
-                fill
-                sizes="48px"
-                priority
-                className="brand-logo-image brand-logo-light"
-              />
-              <Image
-                src="/images/branding/taptaptap-logo-dark.jpg"
-                alt="TapTapTap"
-                fill
-                sizes="48px"
-                priority
-                className="brand-logo-image brand-logo-dark"
-              />
-            </span>
+            <BrandLogo className="h-11 w-11 sm:h-12 sm:w-12" priority />
             <span className="text-base font-bold theme-text">TapTapTap</span>
           </Link>
           <span className="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.18em] theme-text-secondary">
@@ -65,14 +48,7 @@ export function ConnectHub() {
         <section className="mt-2 rounded-[1.75rem] border theme-border bg-[var(--surface)] p-4 shadow-[var(--shadow-soft)] sm:mt-3 sm:p-5">
           <div className="flex flex-col items-center text-center">
             <div className="relative h-18 w-18 overflow-hidden rounded-2xl border theme-border bg-white shadow-[0_18px_42px_rgba(0,168,192,0.16)] sm:h-20 sm:w-20">
-              <Image
-                src="/images/branding/taptaptap-logo-light.jpg"
-                alt=""
-                fill
-                sizes="80px"
-                priority
-                className="object-contain p-2"
-              />
+              <BrandLogo alt="" lightOnly sizes="80px" priority className="h-full w-full rounded-none" />
             </div>
             <p className="mt-4 text-[0.68rem] font-semibold uppercase tracking-[0.24em] theme-accent">
               Official TapTapTap NFC destination

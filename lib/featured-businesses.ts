@@ -1,9 +1,11 @@
 import "server-only";
 import { createSupabaseSecretClient } from "@/lib/supabase/server";
+import { parseLogoCrop, type LogoCrop } from "@/lib/logo-crop";
 
 export type FeaturedBusiness = {
   id: string; name: string; description: string; location: string;
   website_url: string | null; logo_path: string; is_visible: boolean; display_order: number;
+  logo_crop?: LogoCrop | null;
 };
 
 export function featuredLogoUrl(path: string) {
@@ -25,5 +27,5 @@ export async function getFeaturedBusinesses(admin = false): Promise<FeaturedBusi
     console.error("Featured businesses unavailable", error.code);
     return [];
   }
-  return (data ?? []) as FeaturedBusiness[];
+  return (data ?? []).map(row => ({ ...row, logo_crop: parseLogoCrop(row.logo_crop) })) as FeaturedBusiness[];
 }
