@@ -1,0 +1,54 @@
+[
+  {
+    "file": "202608110001_profiles.sql",
+    "sha256": "524474b2de4ecc06f7ed30ca7c2d3c86f4a7ea9444294d490a14b9fc57c7aceb"
+  },
+  {
+    "file": "202608110002_products.sql",
+    "sha256": "3e786cb06b566c441bcfaa80eac1e822205d1fe0f84c9fe54561076dcadfed57"
+  },
+  {
+    "file": "202608120003_analytics.sql",
+    "sha256": "b395870fd251a526b38ce64118640f5db10b250beeecd73a04400e344bba6fa8"
+  },
+  {
+    "file": "202608170001_reseller_analytics_events.sql",
+    "sha256": "29a014a649dd0025939d915ce566a7a0b25d73001e31c5b4ebe689c25699ec3d"
+  },
+  {
+    "file": "202608210001_product_inventory_fields.sql",
+    "sha256": "17498eb2b33768f24a368ea38dda7234a6f1c2a4abf219a2969b229ce246e330"
+  },
+  {
+    "file": "202608300001_quick_physical_sales.sql",
+    "sha256": "ee296ccaba1c942f99e5b05e46eef7c641f43db8bebaa1cffa30c1f39ab3624e"
+  },
+  {
+    "file": "202609040001_bulk_reseller_pricing.sql",
+    "sha256": "ae92d0b2229a9dc23e2001219503187d00817c49c79f3b35914b5f557bb22f5c"
+  },
+  {
+    "file": "202609060001_combo_quick_sales.sql",
+    "sha256": "10dedf690ff203fe3850a7a80889d2f4b841a9960ad2c38e0a06efaf07984e03"
+  },
+  {
+    "file": "202609060002_mix_match_bundle_pricing.sql",
+    "sha256": "7ef31b497807f33c240f921192a9016c0395bacc7e4a65e57f3fc4fcdafac344"
+  },
+  {
+    "file": "202609130001_sale_locations_public_map.sql",
+    "sha256": "3b331fa0142b0e1672f03875507360e232222dea43e8431a119ee8c1d01bc516"
+  },
+  {
+    "file": "202609130002_manual_public_map_locations.sql",
+    "sha256": "fcdfbe8a8e2d0aa7dccda0b8c7c012269ec5cc062f811dc8fddbefed3b15a46f"
+  },
+  {
+    "file": "202609180001_reset_sales_data.sql",
+    "sha256": "63262bb7dead260f9e8910e5d7908a67f712fb193e6270f8ffc42964509e0a5f"
+  },
+  {
+    "file": "202609180002_fix_reset_sales_delete_where.sql",
+    "sha256": "5de0d72c34c33455f6c8428a60c895c22df5f8e9e02dac66104b5e6cd58b83ea"
+  }
+]

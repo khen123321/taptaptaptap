@@ -30,7 +30,7 @@ export function BrandIntro() {
       <div className="brand-intro-mark">
         <span className="brand-intro-glass" />
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="brand-intro-light" src="/images/branding/taptaptap-logo-light.jpg" alt="" />
+        <img className="brand-intro-light" src="/images/branding/taptaptap-logo-light-transparent.webp" alt="" />
         <img className="brand-intro-dark" src="/images/branding/taptaptap-logo-dark-transparent.webp" alt="" />
       </div>
     </div>

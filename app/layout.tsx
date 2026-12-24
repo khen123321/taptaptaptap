@@ -28,9 +28,9 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/images/branding/taptaptap-logo.jpg",
-        width: 1254,
-        height: 1254,
+        url: "/images/branding/taptaptap-logo-light-transparent.webp",
+        width: 512,
+        height: 512,
         alt: "TapTapTap logo",
       },
     ],

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { FeaturedBusiness } from "@/lib/featured-businesses";
+import { CroppedLogo } from "@/components/ui/CroppedLogo";
 import "./FeaturedBusinessNetwork.css";
 
 type Partner = FeaturedBusiness & { logoUrl: string };
@@ -106,8 +107,7 @@ export function FeaturedBusinessNetwork({ partners }: { partners: Partner[] }) {
             onMouseEnter={() => { if (!pinned) setSelected(p.id); }}
             onFocus={() => { if (!pinned) setSelected(p.id); }}
             onClick={() => { if (pinned === p.id) close(); else { setPinned(p.id); setSelected(p.id); } }}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={p.logoUrl} alt="" />
+            <CroppedLogo src={p.logoUrl} crop={p.logo_crop ?? undefined} />
           </button>)}
           {active && point && <div id="business-network-details" className="business-network-popover"
             style={{ left: point.x > 50 ? undefined : `min(${point.x + nodeSize / 2}%, 55%)`,

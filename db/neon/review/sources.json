@@ -1,0 +1,1863 @@
+[
+  {
+    "file": "202608110001_profiles.sql",
+    "sha256": "524474b2de4ecc06f7ed30ca7c2d3c86f4a7ea9444294d490a14b9fc57c7aceb",
+    "statements": [
+      {
+        "head": "create extension if not exists",
+        "action": "omit",
+        "reason": "PostgreSQL 18 provides gen_random_uuid",
+        "sha256": "a6a26e670b73bc741132e3bcdd855302dfef5f595ca043221442c793636e348b"
+      },
+      {
+        "head": "create table if not exists",
+        "action": "transform",
+        "changes": [
+          "Retain user UUID without Supabase auth foreign key"
+        ],
+        "sha256": "799f30fd3f2422951f6721ac35bd4fe95792f3268c9faa22ecd98a88af158d72"
+      },
+      {
+        "head": "create or replace function public",
+        "action": "retain",
+        "changes": [],
+        "sha256": "85cf19b1e070ef2a2262852f791b665bc16f676cd42841d4d4015dad582da98a"
+      },
+      {
+        "head": "drop trigger if exists profiles_set_updated_at",
+        "action": "retain",
+        "changes": [],
+        "sha256": "fc0b42634d5653263ba6d05a3ac7f78104c5a0036de2aa323f617c9d73d17f63"
+      },
+      {
+        "head": "create trigger profiles_set_updated_at before update",
+        "action": "retain",
+        "changes": [],
+        "sha256": "f2e0a0695aaa6657f630491aef42f22886f68176112bd8b5c599ed210b7077ca"
+      },
+      {
+        "head": "create index if not exists",
+        "action": "retain",
+        "changes": [],
+        "sha256": "e9c9b960026262e2aed7b453c86f39c1e2298421eceaaa4651d9bf167b2f93d5"
+      },
+      {
+        "head": "create index if not exists",
+        "action": "retain",
+        "changes": [],
+        "sha256": "670b8392a60811ab3efcd8d764f92d06e0e32a47c0b35f6c28f8fab0949e41f7"
+      },
+      {
+        "head": "alter table public . profiles",
+        "action": "retain",
+        "changes": [],
+        "sha256": "b0cff5940986398da5338663de980b059f9c4c553d9c0b2f20cf0bfa19d6e257"
+      },
+      {
+        "head": "create or replace function public",
+        "action": "retain",
+        "changes": [],
+        "sha256": "eefd4ab22db268d872e1df479d93f13116e8177f38b9bb45d42e5fcbc7dbdd9a"
+      },
+      {
+        "head": "drop policy if exists \"Users can read own profile\"",
+        "action": "omit",
+        "reason": "Provider RLS policies require reviewed identity integration",
+        "sha256": "6bced1f916ec00ab95052de2359168bf5f572b0d4f41a130ec71b4ee483b5243"
+      },
+      {
+        "head": "create policy \"Users can read own profile\" on public",
+        "action": "omit",
+        "reason": "Provider RLS policies require reviewed identity integration",
+        "sha256": "e273d4847d45b2789efe56da0acaee5dfb769548ddd88c84348a21e1d0fcccb0"
+      },
+      {
+        "head": "drop policy if exists \"Admins can read profiles\"",
+        "action": "omit",
+        "reason": "Provider RLS policies require reviewed identity integration",
+        "sha256": "7749c00b1e7217c4187c12a8858f632b8041e49fece72d2c239c8d74c9b1288b"
+      },
+      {
+        "head": "create policy \"Admins can read profiles\" on public",
+        "action": "omit",
+        "reason": "Provider RLS policies require reviewed identity integration",
+        "sha256": "63e846dc71a6fe2e37a1b4b2643f20b3b918e8a09ef8e3388277f936a46ef2d7"
+      },
+      {
+        "head": "drop policy if exists \"Admins can insert profiles\"",
+        "action": "omit",
+        "reason": "Provider RLS policies require reviewed identity integration",
+        "sha256": "1f995369030220f5703c6cca08ce08f25e662fc2f694a18bbc4e1d6177955620"
+      },
+      {
+        "head": "create policy \"Admins can insert profiles\" on public",
+        "action": "omit",
+        "reason": "Provider RLS policies require reviewed identity integration",
+        "sha256": "5b6b7f63e564f7182599bf36def768a1f0153239ec703d461340bf7da78c47b7"
+      },
+      {
+        "head": "drop policy if exists \"Admins can update profiles\"",
+        "action": "omit",
+        "reason": "Provider RLS policies require reviewed identity integration",
+        "sha256": "4a48ba13e6da71bd6e970f569880aaa62745a20d66a3381c1bbdadf4973304ae"
+      },
+      {
+        "head": "create policy \"Admins can update profiles\" on public",
+        "action": "omit",
+        "reason": "Provider RLS policies require reviewed identity integration",
+        "sha256": "e54e935ff6430ddf3beff09807bd9ec9c5b039ec097e0d4d063506d1780c7ca9"
+      },
+      {
+        "head": "drop policy if exists \"Admins can delete profiles\"",
+        "action": "omit",
+        "reason": "Provider RLS policies require reviewed identity integration",
+        "sha256": "18901881ac659e44a422ddb8e10a96744af535107892e23ce351adbe43a0efef"
+      },
+      {
+        "head": "create policy \"Admins can delete profiles\" on public",
+        "action": "omit",
+        "reason": "Provider RLS policies require reviewed identity integration",
+        "sha256": "c86dda48733df6be96870fddac2e854de0ba67f014788cecd0e27711f7f13978"
+      }
+    ]
+  },
+  {
+    "file": "202608110002_products.sql",
+    "sha256": "3e786cb06b566c441bcfaa80eac1e822205d1fe0f84c9fe54561076dcadfed57",
+    "statements": [
+      {
+        "head": "create table if not exists",
+        "action": "retain",
+        "changes": [],
+        "sha256": "35baefe311069792c0ef5c1d4cfcf185f4325b578d9b02767e7b30860a0bfba3"
+      },
+      {
+        "head": "drop trigger if exists products_set_updated_at",
+        "action": "retain",
+        "changes": [],
+        "sha256": "9f061c5f72ced7840d5a55b907e88242b40bf6faf76a2956bd9d061031c27972"
+      },
+      {
+        "head": "create trigger products_set_updated_at before update",
+        "action": "retain",
+        "changes": [],
+        "sha256": "47ec6609ffd78760b4246e07acc8eca22c804f23d05184b67622bb94c3af13ad"
+      },
+      {
+        "head": "create index if not exists",
+        "action": "retain",
+        "changes": [],
+        "sha256": "6fe72df10748361739e5307a673c905fbf8faee06053524d936861b943171e35"
+      },
+      {
+        "head": "create index if not exists",
+        "action": "retain",
+        "changes": [],
+        "sha256": "62c6a8536bd60daab159528cd9a692a31685bd51ec2199dd2bf25034c2ab1df5"
+      },
+      {
+        "head": "create index if not exists",
+        "action": "retain",
+        "changes": [],
+        "sha256": "765d549820cfbee7c92a14cbf072627ccb02921bfeabd3deb48da60937b764a3"
+      },
+      {
+        "head": "create index if not exists",
+        "action": "retain",
+        "changes": [],
+        "sha256": "07c0fd8870f05244e0a61a3e21da65eecab3d52c8e73d8068cfae6fbadf7ed04"
+      },
+      {
+        "head": "alter table public . products",
+        "action": "retain",
+        "changes": [],
+        "sha256": "97baac21c5e01da9315e9b03fae37e243c70dbb50c94b0770e7faeff11ec9f85"
+      },
+      {
+        "head": "drop policy if exists \"Public can read published products\"",
+        "action": "omit",
+        "reason": "Provider RLS policies require reviewed identity integration",
+        "sha256": "5ecefd4b1cdb0eaaa2469f7db64fa8aceac91cc62da5aacba526150a22565443"
+      },
+      {
+        "head": "create policy \"Public can read published products\" on public",
+        "action": "omit",
+        "reason": "Provider RLS policies require reviewed identity integration",
+        "sha256": "fad4a004964c3dcd220dee92cda873c65dc7dd1addc8c0ba3f873451f973ec00"
+      },
+      {
+        "head": "drop policy if exists \"Admins can read all products\"",
+        "action": "omit",
+        "reason": "Provider RLS policies require reviewed identity integration",
+        "sha256": "96724010b3e9a45349868082e575eced077a74313c49f90355ad42bab9092815"
+      },
+      {
+        "head": "create policy \"Admins can read all products\" on public",
+        "action": "omit",
+        "reason": "Provider RLS policies require reviewed identity integration",
+        "sha256": "5d64292d1853b9dfe85958babf0dbd81bfa7ac91996f16a200dacd824f41d98d"
+      },
+      {
+        "head": "drop policy if exists \"Admins can insert products\"",
+        "action": "omit",
+        "reason": "Provider RLS policies require reviewed identity integration",
+        "sha256": "1f804901808dac1c620c3fc3205c8829052bec502422612b74227c793e4b672f"
+      },
+      {
+        "head": "create policy \"Admins can insert products\" on public",
+        "action": "omit",
+        "reason": "Provider RLS policies require reviewed identity integration",
+        "sha256": "77c54c254e60f55ca5d962a0729c8e465bd971c3493f045e8fa58be40a83b672"
+      },
+      {
+        "head": "drop policy if exists \"Admins can update products\"",
+        "action": "omit",
+        "reason": "Provider RLS policies require reviewed identity integration",
+        "sha256": "3e3f8ec3665530e8fb7b8eeeeb46c69ded6fe413c2d362ba3403d30228d56e58"
+      },
+      {
+        "head": "create policy \"Admins can update products\" on public",
+        "action": "omit",
+        "reason": "Provider RLS policies require reviewed identity integration",
+        "sha256": "d05687ab8d8ccb320edd123079960b047a9dad5654bae15e146fd8e5d75bbabf"
+      },
+      {
+        "head": "drop policy if exists \"Admins can delete products\"",
+        "action": "omit",
+        "reason": "Provider RLS policies require reviewed identity integration",
+        "sha256": "7d460ea6a91202c44e5a8c719625e3652f42cef9f0f6de4e0100e71047949b37"
+      },
+      {
+        "head": "create policy \"Admins can delete products\" on public",
+        "action": "omit",
+        "reason": "Provider RLS policies require reviewed identity integration",
+        "sha256": "547871bf8b991ceca20013584408aa86d2af2fc045c8d99fdc7cf31f200888b6"
+      },
+      {
+        "head": "insert into storage . buckets",
+        "action": "omit",
+        "reason": "Storage provisioning deferred",
+        "sha256": "4a5970862bf1b14cdf4bc4d0c05fe014f178adac214c932868f9f23997718096"
+      },
+      {
+        "head": "drop policy if exists \"Public can read product images\"",
+        "action": "omit",
+        "reason": "Provider RLS policies require reviewed identity integration",
+        "sha256": "6040f28f68881a53b995aca18cc472c347265923d111c70ab00872ddf5bc5120"
+      },
+      {
+        "head": "create policy \"Public can read product images\" on storage",
+        "action": "omit",
+        "reason": "Provider RLS policies require reviewed identity integration",
+        "sha256": "727eb3efca64d361c5cbb8078bf3c5e218cebfb2451f5766c72098d9b507187c"
+      },
+      {
+        "head": "drop policy if exists \"Admins can upload product images\"",
+        "action": "omit",
+        "reason": "Provider RLS policies require reviewed identity integration",
+        "sha256": "53030ee1a35960587329e1489d65406fe018862505a0660996ff1fb3ae861cc9"
+      },
+      {
+        "head": "create policy \"Admins can upload product images\" on storage",
+        "action": "omit",
+        "reason": "Provider RLS policies require reviewed identity integration",
+        "sha256": "4e916679b1bddd3121ffbe9d5a12de4fb04bcc07513b72e6844c74ee4854af68"
+      },
+      {
+        "head": "drop policy if exists \"Admins can update product images\"",
+        "action": "omit",
+        "reason": "Provider RLS policies require reviewed identity integration",
+        "sha256": "aeb3f5772a6e58b449a7be01b75360033cf04777a16cfb50e5193564c95defec"
+      },
+      {
+        "head": "create policy \"Admins can update product images\" on storage",
+        "action": "omit",
+        "reason": "Provider RLS policies require reviewed identity integration",
+        "sha256": "541aeaf57852bff16eba1bcd4ec0671db580a551e946bf65e744bd091271e582"
+      },
+      {
+        "head": "drop policy if exists \"Admins can delete product images\"",
+        "action": "omit",
+        "reason": "Provider RLS policies require reviewed identity integration",
+        "sha256": "c965955b9fc0ee7e776bbe976301acf2efe99c142806132666f5630e516de92e"
+      },
+      {
+        "head": "create policy \"Admins can delete product images\" on storage",
+        "action": "omit",
+        "reason": "Provider RLS policies require reviewed identity integration",
+        "sha256": "da9a917e9dbba8812855a72d0d4af0d023842b313be5ba8da0fb2033b3876b82"
+      },
+      {
+        "head": "insert into public . products",
+        "action": "omit",
+        "reason": "Production seed/backfill excluded from empty baseline",
+        "sha256": "fdffa89b498cef4fb5b7608b26bb88d3f314778b333913c538c45e85e2b8c5cd"
+      }
+    ]
+  },
+  {
+    "file": "202608120003_analytics.sql",
+    "sha256": "b395870fd251a526b38ce64118640f5db10b250beeecd73a04400e344bba6fa8",
+    "statements": [
+      {
+        "head": "create table if not exists",
+        "action": "retain",
+        "changes": [],
+        "sha256": "98aa7609e69055981ed74bc703b1ae5f3519167afa59d4bd584a7dbee1204851"
+      },
+      {
+        "head": "create index if not exists",
+        "action": "retain",
+        "changes": [],
+        "sha256": "7e87c970338196175b94909904ac0e98ec39f36d04760c7556451f8a3763e005"
+      },
+      {
+        "head": "create index if not exists",
+        "action": "retain",
+        "changes": [],
+        "sha256": "e8cfef8f66cdee4bc8dfc95c522a7774d2b5410788bbf2ca65c52206b5a89b6a"
+      },
+      {
+        "head": "create index if not exists",
+        "action": "retain",
+        "changes": [],
+        "sha256": "eb5acae0c506c9e1b7befcc89e60143eba7a7d85109136503f1c63edfc216193"
+      },
+      {
+        "head": "create index if not exists",
+        "action": "retain",
+        "changes": [],
+        "sha256": "f5ca319414fdf09fcd029e1bf8711b65f3b28c526495b92c88376304198c62ef"
+      },
+      {
+        "head": "create index if not exists",
+        "action": "retain",
+        "changes": [],
+        "sha256": "6576af5f52fd22abb6b54929dc3206634037ca7af8e266ae1479acc66317a8bf"
+      },
+      {
+        "head": "create index if not exists",
+        "action": "retain",
+        "changes": [],
+        "sha256": "9355200f3b1d67dbee8825187b31abae5b3e56acc67e8e09483b7e8670e20126"
+      },
+      {
+        "head": "alter table public . analytics_events",
+        "action": "retain",
+        "changes": [],
+        "sha256": "3826ef0d67af9e88bc98462823dcaeae7e228d995f8271622351e7b91486eede"
+      },
+      {
+        "head": "drop policy if exists \"Admins can read analytics events\"",
+        "action": "omit",
+        "reason": "Provider RLS policies require reviewed identity integration",
+        "sha256": "87f1a00d3fd9be124aac8ea2864e1d0ce2ffa72b0609f9e7a94cace195f06bc0"
+      },
+      {
+        "head": "create policy \"Admins can read analytics events\" on public",
+        "action": "omit",
+        "reason": "Provider RLS policies require reviewed identity integration",
+        "sha256": "0a633146b9b4880fe4fb7b32c673d0b80b8f697e64a31dc0369bdada3cb98d5d"
+      }
+    ]
+  },
+  {
+    "file": "202608170001_reseller_analytics_events.sql",
+    "sha256": "29a014a649dd0025939d915ce566a7a0b25d73001e31c5b4ebe689c25699ec3d",
+    "statements": [
+      {
+        "head": "alter table public . analytics_events",
+        "action": "retain",
+        "changes": [],
+        "sha256": "1c0190e88194e17d9afd6caf1c68a5a7ea4d7d5d528e53205260726dc436dc41"
+      },
+      {
+        "head": "alter table public . analytics_events",
+        "action": "retain",
+        "changes": [],
+        "sha256": "2f60d3ecaf76bb4ec8e1d6631cd0fc4ce23e02fe4e21df377abf42caed06ce1c"
+      }
+    ]
+  },
+  {
+    "file": "202608210001_product_inventory_fields.sql",
+    "sha256": "17498eb2b33768f24a368ea38dda7234a6f1c2a4abf219a2969b229ce246e330",
+    "statements": [
+      {
+        "head": "begin",
+        "action": "omit",
+        "reason": "Runner owns transaction",
+        "sha256": "edd65695b320db381bb184e32a5dfcc16b4d4c822f560f090224bb840c63958b"
+      },
+      {
+        "head": "alter table public . products",
+        "action": "retain",
+        "changes": [],
+        "sha256": "5644a23a2df4586d8592f536ac8b1d65a3d02d24c1628f3eca7a34ba466e6285"
+      },
+      {
+        "head": "update public . products set",
+        "action": "omit",
+        "reason": "Production seed/backfill excluded from empty baseline",
+        "sha256": "f13b619fb002f22a20daadfe6c0146c6f1a22c267314a3a0694687a2e4023069"
+      },
+      {
+        "head": "alter table public . products",
+        "action": "retain",
+        "changes": [],
+        "sha256": "ea7d33517b5514d72c6cd8d98328f68f75ade2641772e860f526981d0fcfebc3"
+      },
+      {
+        "head": "alter table public . products",
+        "action": "retain",
+        "changes": [],
+        "sha256": "217c80a9ed259c1bdabe5b75be20b13686f3f1785187594eb978371083eb4296"
+      },
+      {
+        "head": "alter table public . products",
+        "action": "retain",
+        "changes": [],
+        "sha256": "68dbd0cec7c51d7e1385a129a574169f45a10e03998deadb8738722684b7c968"
+      },
+      {
+        "head": "alter table public . products",
+        "action": "retain",
+        "changes": [],
+        "sha256": "6537750af5d6eb2240930bbb5afb6991ae9b6dab6c4bc7e898effcb9d9f51659"
+      },
+      {
+        "head": "alter table public . products",
+        "action": "retain",
+        "changes": [],
+        "sha256": "5bd718da383173dac8a6960adae9fb1c0cc86324575a27d644436a413305f970"
+      },
+      {
+        "head": "alter table public . products",
+        "action": "retain",
+        "changes": [],
+        "sha256": "567df2d6700290010535a4f32102277a39b67cbe09ffbdbe297ba24c093eaaa4"
+      },
+      {
+        "head": "create unique index if not",
+        "action": "retain",
+        "changes": [],
+        "sha256": "79ceebf85da1d805e1e1bc2b8544eac4cec83636c050518314590e663c70b600"
+      },
+      {
+        "head": "create table if not exists",
+        "action": "retain",
+        "changes": [],
+        "sha256": "ebd52b33e48edc54831d18d411a97629f08db7ec4608eb8868bc41d079018fad"
+      },
+      {
+        "head": "create index if not exists",
+        "action": "retain",
+        "changes": [],
+        "sha256": "679468c9d6a45a002c7696bf9b0d1557d5625ecaa02a666b75f091cf7d708e32"
+      },
+      {
+        "head": "create index if not exists",
+        "action": "retain",
+        "changes": [],
+        "sha256": "883aa71e08b62fbec6e353c5d10d21bfb655d1ae7f27d572da172386b31f8953"
+      },
+      {
+        "head": "create index if not exists",
+        "action": "retain",
+        "changes": [],
+        "sha256": "d2de1bd1bd9a40ea59253a9e71118a65abe69f67eae959c3fdb48fda5a8a27d8"
+      },
+      {
+        "head": "create index if not exists",
+        "action": "retain",
+        "changes": [],
+        "sha256": "973ced6cc902a7148ed77f1c324c5deb8bf12af00a6cd71c1c43368feba8f9a1"
+      },
+      {
+        "head": "create unique index if not",
+        "action": "retain",
+        "changes": [],
+        "sha256": "89891f683c80437360048162d4b4d3a67e3b564a35239086c913ca11f3cf31e3"
+      },
+      {
+        "head": "create table if not exists",
+        "action": "retain",
+        "changes": [],
+        "sha256": "b48ba2ef15006f26cb27bc6c6054d597722317ad20679cc1c0479ffe920a4582"
+      },
+      {
+        "head": "create index if not exists",
+        "action": "retain",
+        "changes": [],
+        "sha256": "7ff3835b67fed7de5b8df64858b5fc080af30e39c8fb5b87d43552b75d6eb6f4"
+      },
+      {
+        "head": "create index if not exists",
+        "action": "retain",
+        "changes": [],
+        "sha256": "cd0d6857c7c7b5f5ab2463516e68312a6cf61c7833dc96d8733bd579b507cdcc"
+      },
+      {
+        "head": "alter table public . inventory_movements",
+        "action": "retain",
+        "changes": [],
+        "sha256": "7e5030d8ae98c0c4e53aa36055b715247c12340361804ce3402eec0aab9c6076"
+      },
+      {
+        "head": "alter table public . inventory_receipts",
+        "action": "retain",
+        "changes": [],
+        "sha256": "37a1bdb32e320c015c3be068c3f4e77ed8cc7dd3604ed5ae1d6344511b903c86"
+      },
+      {
+        "head": "revoke insert , update ,",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "1fff78b7bb17e16f7ff36d5a9772557646b7e6a11b917cadae9e7a0a796bd064"
+      },
+      {
+        "head": "revoke insert , update ,",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "20db7fede58cb1cd2356fb17c298965390b52bbfb068dc69e8c7b8b91325d9a1"
+      },
+      {
+        "head": "drop policy if exists \"Admins can read inventory movements\"",
+        "action": "omit",
+        "reason": "Provider RLS policies require reviewed identity integration",
+        "sha256": "7350ac1ba47ec43bff678c21d66569a771cd74e928f43f3ce52f60a248337424"
+      },
+      {
+        "head": "create policy \"Admins can read inventory movements\" on public",
+        "action": "omit",
+        "reason": "Provider RLS policies require reviewed identity integration",
+        "sha256": "42c8a6b5c5756982d2d8856e9d4f2d0b83d362d7efebc88b9a2608e312fca332"
+      },
+      {
+        "head": "drop policy if exists \"Admins can read inventory receipts\"",
+        "action": "omit",
+        "reason": "Provider RLS policies require reviewed identity integration",
+        "sha256": "f5f33bf5f188730e76cc7e646246aa4f42a0cc32c46064c6e819a4964fdd1d9a"
+      },
+      {
+        "head": "create policy \"Admins can read inventory receipts\" on public",
+        "action": "omit",
+        "reason": "Provider RLS policies require reviewed identity integration",
+        "sha256": "e0c1a4f15dd5eadf3e65d7af2b4cb855fe90047c898e9212fffc1374b094db3a"
+      },
+      {
+        "head": "create or replace function public",
+        "action": "transform",
+        "changes": [
+          "Authenticate before normalized request replay; serialize key, compare full original request in both paths",
+          "Require verified identity matching the admin profile; unconfigured identity denies"
+        ],
+        "sha256": "655884df2ac86e034cbdde12da0f6ca899695ab597db7dbacfb2a22c6ba01755"
+      },
+      {
+        "head": "revoke all on function public",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "48c6638721895d3e750df160b8033cc21466c79120fa1d44a87c5800eee83996"
+      },
+      {
+        "head": "grant execute on function public",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "6c7aa6d9bf1c083da60af3f00606ce71a5b9bc559cad2b46bc6a32ee35d1688b"
+      },
+      {
+        "head": "revoke select on public .",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "d60cbe84d8760fd3ce3e7c3224abecf60fa79712f3efb9f4c599a379c37f7e1f"
+      },
+      {
+        "head": "revoke insert , update on",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "1487deae14a96054abba007810f31b426f21dbb52cb7e73db084ca4311e7f569"
+      },
+      {
+        "head": "grant select ( id ,",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "c704ff1d16c52bebb28047501d1e5dc91b21686a3274449b330f968b2e6cbe67"
+      },
+      {
+        "head": "grant insert ( name ,",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "5ef8953469045e5b8f07a9e483d74d5fd4f36898e3578cf1cc66fcb75f5fdb61"
+      },
+      {
+        "head": "grant update ( name ,",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "5c1df87e426d22be7ee8252aef40e3ed93ce0ed4223728248af0f631c6b06c49"
+      },
+      {
+        "head": "grant select on public .",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "8c6ce9ee51e6acf8dfb158aa813faa4487c55b1f2a9426d226d979f35f7c0ed0"
+      },
+      {
+        "head": "commit",
+        "action": "omit",
+        "reason": "Runner owns transaction",
+        "sha256": "364647c86405c505850634a548a540e7738f7690d7e5f7d744edf0ba1dbbc575"
+      }
+    ]
+  },
+  {
+    "file": "202608300001_quick_physical_sales.sql",
+    "sha256": "ee296ccaba1c942f99e5b05e46eef7c641f43db8bebaa1cffa30c1f39ab3624e",
+    "statements": [
+      {
+        "head": "begin",
+        "action": "omit",
+        "reason": "Runner owns transaction",
+        "sha256": "edd65695b320db381bb184e32a5dfcc16b4d4c822f560f090224bb840c63958b"
+      },
+      {
+        "head": "create sequence if not exists",
+        "action": "retain",
+        "changes": [],
+        "sha256": "884e885ab4f130b5ed4b908671792aeec729f9efedee123b333f991eaff3f42d"
+      },
+      {
+        "head": "create table if not exists",
+        "action": "retain",
+        "changes": [],
+        "sha256": "91d5b2f18ea8d169670bbdc2d9c4c1079881f30b56b3b4ea18b89074e7640fb2"
+      },
+      {
+        "head": "drop trigger if exists sales_set_updated_at",
+        "action": "retain",
+        "changes": [],
+        "sha256": "06a5e09b1d178eb9f4f2151d78c83c4ba563ccd3a6d00d37df609e3588bc79bb"
+      },
+      {
+        "head": "create trigger sales_set_updated_at before update",
+        "action": "retain",
+        "changes": [],
+        "sha256": "33e699150086074e2a3302936fafdeaf5e04f96625976b0971226ce77f668647"
+      },
+      {
+        "head": "create unique index if not",
+        "action": "retain",
+        "changes": [],
+        "sha256": "b55a7b08155e37470433dc04ddf14d3cc1c5050927339e9f599f14976abdaddc"
+      },
+      {
+        "head": "create index if not exists",
+        "action": "retain",
+        "changes": [],
+        "sha256": "5e01a67760fa2910d44445fb0f47ee24b441529bff313e5e714e6ca1f694ab44"
+      },
+      {
+        "head": "create index if not exists",
+        "action": "retain",
+        "changes": [],
+        "sha256": "30f1dfaffaee0ffe1592dc42dd1f2f187679b24ae5e066c9c99201fb4cdff4d2"
+      },
+      {
+        "head": "create index if not exists",
+        "action": "retain",
+        "changes": [],
+        "sha256": "9f105bcf032c2f375f93b455ef18e28e11844c047d83e94158aef6e9f507153f"
+      },
+      {
+        "head": "create table if not exists",
+        "action": "retain",
+        "changes": [],
+        "sha256": "24fa2206ef5d0fba13ecb831197ac9570dbb8874ebef66c1e9bd0d55281f788c"
+      },
+      {
+        "head": "create index if not exists",
+        "action": "retain",
+        "changes": [],
+        "sha256": "6bf011a138aef59f9632052ae7a57a2ab501d799c330aa713c0e425b5dec0aaa"
+      },
+      {
+        "head": "create index if not exists",
+        "action": "retain",
+        "changes": [],
+        "sha256": "767195764486cfb4a99812fc2f484137a894662176cb3dd891e864e3f3ce4e9a"
+      },
+      {
+        "head": "create table if not exists",
+        "action": "retain",
+        "changes": [],
+        "sha256": "ecbdd87ba994c7d2f282e303280354076aad4b9d0a210de8ba49b5bb3216e1b2"
+      },
+      {
+        "head": "create index if not exists",
+        "action": "retain",
+        "changes": [],
+        "sha256": "7971353ce05fe1661ff12b500e416ee245d66637453262c11f0bc89ce35aa8aa"
+      },
+      {
+        "head": "create unique index if not",
+        "action": "retain",
+        "changes": [],
+        "sha256": "4731b883c3224dbdd958d6f598d8d61c7bbc7218f7a66c7b8d385afc73ee869b"
+      },
+      {
+        "head": "alter table public . inventory_movements",
+        "action": "retain",
+        "changes": [],
+        "sha256": "d878c7edb897580c460858538ac4fd795146553b0fc096e0c738ee760d6f0f80"
+      },
+      {
+        "head": "alter table public . sales",
+        "action": "retain",
+        "changes": [],
+        "sha256": "019e443a0686b29c4b209afdc61cf356569b1dd54f4f229b0bef8c7b6e3b9dc7"
+      },
+      {
+        "head": "alter table public . sale_items",
+        "action": "retain",
+        "changes": [],
+        "sha256": "ff95902e391acd763c1b9eb848199420ccca5851a29e3c05f2508b6d36b00e19"
+      },
+      {
+        "head": "alter table public . payments",
+        "action": "retain",
+        "changes": [],
+        "sha256": "fc93dfd5b7fc6c434344c0f3e59cde2d938b2182a6d3d8cabd13d64ee30c3633"
+      },
+      {
+        "head": "revoke all on public .",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "de2b5aed8d0cf05f6bc99aa8c7eb5f0eefafeb1053d13d7f302af15298f98550"
+      },
+      {
+        "head": "revoke all on public .",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "a9e5ede04f3a08f093c6a04e718b0f2dad854180181cfe81caaee36fcfb434bc"
+      },
+      {
+        "head": "revoke all on public .",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "bb84ecfe7595fcef25f437d3bdde7511301a28c67d1ee24b31b7692988fbd8d6"
+      },
+      {
+        "head": "drop policy if exists \"Admins can read sales\"",
+        "action": "omit",
+        "reason": "Provider RLS policies require reviewed identity integration",
+        "sha256": "db25aa4a5d7433489007db2a860c7555b8474f441697ab4a3eabb82eca6dfaaa"
+      },
+      {
+        "head": "create policy \"Admins can read sales\" on public",
+        "action": "omit",
+        "reason": "Provider RLS policies require reviewed identity integration",
+        "sha256": "7ee3222fb871d004738c52029c1ffbd52df0840f40bd595cfa8c362438663b59"
+      },
+      {
+        "head": "drop policy if exists \"Admins can read sale items\"",
+        "action": "omit",
+        "reason": "Provider RLS policies require reviewed identity integration",
+        "sha256": "a9aef884c9dc97c7abb0f35948790a18b45c2fe418200a7819ec1066831d029e"
+      },
+      {
+        "head": "create policy \"Admins can read sale items\" on public",
+        "action": "omit",
+        "reason": "Provider RLS policies require reviewed identity integration",
+        "sha256": "83ae9aabc6d81030abd2b78c804c5a2a96e8c1d011ce71aee8364bb344323314"
+      },
+      {
+        "head": "drop policy if exists \"Admins can read payments\"",
+        "action": "omit",
+        "reason": "Provider RLS policies require reviewed identity integration",
+        "sha256": "ef86701e108b3da97585ef57948fa602e008b41e6226c6d8b093deb2015dd8f1"
+      },
+      {
+        "head": "create policy \"Admins can read payments\" on public",
+        "action": "omit",
+        "reason": "Provider RLS policies require reviewed identity integration",
+        "sha256": "db28cb1295dc921ea2d1036e0e747724b6bb12cea4b606dde8183270ae6ce3d6"
+      },
+      {
+        "head": "grant select on public .",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "241274ce76a77cdd2a96526282fd5ca2eeb4ce7696c63822c9a89abcc06f0eb2"
+      },
+      {
+        "head": "grant select on public .",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "db17fc2ab4b37c14c24393a3b71dfb8b36149bdac5c3ed27cbed9c1fa7de720b"
+      },
+      {
+        "head": "grant select on public .",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "4bb43abd232c50866daa8dad07c69ae56021437cdb6654c2884306b2c540ee97"
+      },
+      {
+        "head": "create or replace function public",
+        "action": "retain",
+        "changes": [],
+        "sha256": "34468d6943326511f7bf99f58f980fbf6f84ffc824a2817b675babe13c6c81f1"
+      },
+      {
+        "head": "create or replace function public",
+        "action": "transform",
+        "changes": [
+          "Require verified identity matching the admin profile; unconfigured identity denies"
+        ],
+        "sha256": "d5512b6ea987ded5b8c0ab5320b0c955c45ad07e989d2565994345d0f2049411"
+      },
+      {
+        "head": "create or replace function public",
+        "action": "transform",
+        "changes": [
+          "Require verified identity matching the admin profile; unconfigured identity denies"
+        ],
+        "sha256": "a857cb90146c0370ebe82b621ecbd018c0f20d19054c99718bdced2f2fd7bf0f"
+      },
+      {
+        "head": "create or replace function public",
+        "action": "retain",
+        "changes": [],
+        "sha256": "6aa541f001148cbf24855ea5e2e23545637ba9057f6de809073742f02f9311bb"
+      },
+      {
+        "head": "revoke all on function public",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "7fef6ba732fdedf8e205e51bc4490572bd7173cf9b7b4a02d770abdf918042ae"
+      },
+      {
+        "head": "revoke all on function public",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "21bc857834153678db76d95b10c3a723a9c76ae8afaa523f2561a8b4cc4eb01e"
+      },
+      {
+        "head": "revoke all on function public",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "1100c4112987cd55fe506415f21270b8bd2690368b8a33aacefc2720b59f63ad"
+      },
+      {
+        "head": "revoke all on function public",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "997034798db5d8841720d0610dcb6757e0736d894a28432564435cacd1b45c96"
+      },
+      {
+        "head": "grant execute on function public",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "5b22327438e54f053d968252409b3d25d286a86ecd11b2210fb3f2416ca22fb6"
+      },
+      {
+        "head": "grant execute on function public",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "b0efcb1ce408fb6f9f4210390c1cb2f977b1e901dbab3d672a5b0f649456d246"
+      },
+      {
+        "head": "grant execute on function public",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "04207269d87079a7eb720ace9eb19a2ec9551fdba9ea975f61d63401b0afba89"
+      },
+      {
+        "head": "grant select on public .",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "d5dd353dce9cf7954efbdffc9e2597aa677a43f87b2d874f39901b1cd6812124"
+      },
+      {
+        "head": "grant select on public .",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "8048a0602d2a7257c316c085d83c56a6e42bd0fc297462f0d252417ba8788884"
+      },
+      {
+        "head": "grant select on public .",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "08cae7c31eb5b03a3184d76ac831d72c5d37b6f378f6930313973c618f545a39"
+      },
+      {
+        "head": "grant insert , update ,",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "971e9a57f070cebe6a0b6f009b1aa7e2a2490cc0a51e0f127dd8ce33b77bbd92"
+      },
+      {
+        "head": "grant insert , update ,",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "16e39c0cdd9a4bec83e1868bf22d50a142c63a46de28d54875d5434348a1b3c4"
+      },
+      {
+        "head": "grant insert , update ,",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "39dc859786a82d5aac1dd02329cf0652fb1b6ca49ae858438665fa332d727a89"
+      },
+      {
+        "head": "grant usage , select on",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "7f9f2699f6092a6e9d6e30d707356ca7cde2134047f262d70d5c3f62622ce123"
+      },
+      {
+        "head": "commit",
+        "action": "omit",
+        "reason": "Runner owns transaction",
+        "sha256": "364647c86405c505850634a548a540e7738f7690d7e5f7d744edf0ba1dbbc575"
+      }
+    ]
+  },
+  {
+    "file": "202609040001_bulk_reseller_pricing.sql",
+    "sha256": "ae92d0b2229a9dc23e2001219503187d00817c49c79f3b35914b5f557bb22f5c",
+    "statements": [
+      {
+        "head": "begin",
+        "action": "omit",
+        "reason": "Runner owns transaction",
+        "sha256": "edd65695b320db381bb184e32a5dfcc16b4d4c822f560f090224bb840c63958b"
+      },
+      {
+        "head": "alter table public . products",
+        "action": "retain",
+        "changes": [],
+        "sha256": "75470eb66fe7611847dd386bec7e1157127f2540fc15affbc4335bbcfb187ff6"
+      },
+      {
+        "head": "alter table public . products",
+        "action": "retain",
+        "changes": [],
+        "sha256": "139a2fa58417b35934bd761bdde4d1432c6022d50543fbcaffe2e7ead95e8f1e"
+      },
+      {
+        "head": "update public . products set",
+        "action": "omit",
+        "reason": "Production seed/backfill excluded from empty baseline",
+        "sha256": "c7c676e1f206c43b274977cdb995477f9426443f239d78810cb14664de0134fa"
+      },
+      {
+        "head": "update public . products set",
+        "action": "omit",
+        "reason": "Production seed/backfill excluded from empty baseline",
+        "sha256": "46b1793ac262a132634dc3e7b5bddbceeabda1687ff541ea82c9608ccaa2f923"
+      },
+      {
+        "head": "alter table public . sales",
+        "action": "retain",
+        "changes": [],
+        "sha256": "f5406de56b40c1ba5dc0d25fd0f9f5f0fbe32b0191f032230c8dc2415189c311"
+      },
+      {
+        "head": "alter table public . sales",
+        "action": "retain",
+        "changes": [],
+        "sha256": "fbaa4b37cd528da99bba68f4a98fda7914436938e986bd758d8054ead5d67404"
+      },
+      {
+        "head": "alter table public . sales",
+        "action": "retain",
+        "changes": [],
+        "sha256": "fa1af836eaeb04a76725025a7573ef0a9f7467803c6556230684cad20a181ee2"
+      },
+      {
+        "head": "alter table public . sales",
+        "action": "retain",
+        "changes": [],
+        "sha256": "08dc7dde553079bb0b5c9aae92b1084f5ff91b608116c780fde3d519a34b1e04"
+      },
+      {
+        "head": "update public . sales set",
+        "action": "omit",
+        "reason": "Production seed/backfill excluded from empty baseline",
+        "sha256": "21756f85455b091742f1212147f2f149940a9868a4d8ff126ed811cc934f529c"
+      },
+      {
+        "head": "create index if not exists",
+        "action": "retain",
+        "changes": [],
+        "sha256": "981408175df16a93ebe9fa2c3ac01afa80fa13a6edd01079625aac9d90312af2"
+      },
+      {
+        "head": "create index if not exists",
+        "action": "retain",
+        "changes": [],
+        "sha256": "56804dfd8fe39f7746eef1ef96aeb87e8062301b28b82d070fbfd141a16bed90"
+      },
+      {
+        "head": "alter table public . inventory_movements",
+        "action": "retain",
+        "changes": [],
+        "sha256": "a4209588f1843afd2b705db10a245d7c7e0f0cfccf956fc361bb25ce6662e879"
+      },
+      {
+        "head": "alter table public . payments",
+        "action": "retain",
+        "changes": [],
+        "sha256": "974c7096865ff8f4852f8a41eac9f56e12210be942d04903060f22fa08957f7e"
+      },
+      {
+        "head": "alter table public . payments",
+        "action": "retain",
+        "changes": [],
+        "sha256": "8ed8189f486039e4673ccb68b8e57f016e5936bd7c6fce945ee44e618b7250c4"
+      },
+      {
+        "head": "alter table public . sale_items",
+        "action": "retain",
+        "changes": [],
+        "sha256": "6ed093a7038bfee57ae7891d7a819e9714886fdfc336774803d05707d2ccaf73"
+      },
+      {
+        "head": "alter table public . sale_items",
+        "action": "retain",
+        "changes": [],
+        "sha256": "135d3ee56a303445439ddc4a1c6bb2352ea6b417afb373b7c0d8d312791a5b1d"
+      },
+      {
+        "head": "create table if not exists",
+        "action": "retain",
+        "changes": [],
+        "sha256": "265616413f776f355100677e049e6a031a6449830b4ccc272733973c04fdd1e0"
+      },
+      {
+        "head": "create index if not exists",
+        "action": "retain",
+        "changes": [],
+        "sha256": "c34a33236992c88d20760bfe604ed01ed8a4c73f669db9dc37a6f9ee1277c30b"
+      },
+      {
+        "head": "create index if not exists",
+        "action": "retain",
+        "changes": [],
+        "sha256": "66db531f16252dd18f3c37b2a5912729f223309cf743439cd7b56da5ed4033e7"
+      },
+      {
+        "head": "alter table public . sale_expenses",
+        "action": "retain",
+        "changes": [],
+        "sha256": "7de85ce06f71dc2b589f7fe7e707dc0df2f50d37f3a03a7379d8b35bbe97914e"
+      },
+      {
+        "head": "revoke all on public .",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "b53e590857277990340573cdc85d6efde50638323273707da6b58c1af4a0888e"
+      },
+      {
+        "head": "drop policy if exists \"Admins can read sale expenses\"",
+        "action": "omit",
+        "reason": "Provider RLS policies require reviewed identity integration",
+        "sha256": "91bb06b0a8ff84b9f71852dd878d092f79978d44fb05d6043c8058854268f877"
+      },
+      {
+        "head": "create policy \"Admins can read sale expenses\" on public",
+        "action": "omit",
+        "reason": "Provider RLS policies require reviewed identity integration",
+        "sha256": "a250add03efc3a53314afd9d82a8d8c238340d6b802aa67dd7ef3aaf7f9bef09"
+      },
+      {
+        "head": "grant select on public .",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "12be79e367c5317fd3080bc3741bfb8b3261666a846fa5aeeb6f4c436211684e"
+      },
+      {
+        "head": "grant select , insert ,",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "b4e54e99a7dd6ca4ebdd059075a1704f436136cb434d6806bae771a58d765537"
+      },
+      {
+        "head": "drop function if exists public",
+        "action": "retain",
+        "changes": [],
+        "sha256": "92e2e2f1abd28eaa07f7f5aa05a25986c1e0e0120848c5f854e1cfdd18dd5aff"
+      },
+      {
+        "head": "drop function if exists public",
+        "action": "retain",
+        "changes": [],
+        "sha256": "96a5e249556e0d22ec1a2ac351690dc94b0d13b0935ef26483dd5ae48391a18e"
+      },
+      {
+        "head": "drop function if exists public",
+        "action": "retain",
+        "changes": [],
+        "sha256": "838d4bf6d8046b44fa68f0780b29e657f1577ad4cca5f282a33f951f1a13329a"
+      },
+      {
+        "head": "drop function if exists public",
+        "action": "retain",
+        "changes": [],
+        "sha256": "7b40e1d24c9887cdc29c3e470860d3966313c4489facec6a7ff1aa5af5e55b2c"
+      },
+      {
+        "head": "create or replace function public",
+        "action": "transform",
+        "changes": [
+          "Require verified identity matching the admin profile; unconfigured identity denies"
+        ],
+        "sha256": "3c629bc6d696055679f54ed95422236ba2ee60b62e2b8394b0852b04c069d699"
+      },
+      {
+        "head": "drop function if exists public",
+        "action": "retain",
+        "changes": [],
+        "sha256": "3f8f29a0566626179b23d12ba20e9108ef292d41756d0f158b2604bc07fc69a5"
+      },
+      {
+        "head": "drop function if exists public",
+        "action": "retain",
+        "changes": [],
+        "sha256": "ca980db07090b9b236cb3ce707320ec7270a2987c7b1494548bf1fb4ffd1ef7c"
+      },
+      {
+        "head": "create or replace function public",
+        "action": "transform",
+        "changes": [
+          "Require verified identity matching the admin profile; unconfigured identity denies"
+        ],
+        "sha256": "528a3652c1d960a47bd05d8d8aa8e116e1da24611c4544f9f571eef3dac533d9"
+      },
+      {
+        "head": "create or replace function public",
+        "action": "transform",
+        "changes": [
+          "Require verified identity matching the admin profile; unconfigured identity denies"
+        ],
+        "sha256": "02027d2f1f8928ce3197db9bfcd164196e57e1430122fc2502d02e78ecc4d31b"
+      },
+      {
+        "head": "create or replace function public",
+        "action": "transform",
+        "changes": [
+          "Require verified identity matching the admin profile; unconfigured identity denies"
+        ],
+        "sha256": "f4325251fdcb2da16731990a96bdb66ccabb9c667f38fb8163dd60a19e6ee1de"
+      },
+      {
+        "head": "create or replace function public",
+        "action": "transform",
+        "changes": [
+          "Require verified identity matching the admin profile; unconfigured identity denies"
+        ],
+        "sha256": "83c33d7770e79a11c99681fcc8d32348f5fb92ef0a3c8884966ab6ab085c2864"
+      },
+      {
+        "head": "create or replace function public",
+        "action": "transform",
+        "changes": [
+          "Require verified identity matching the admin profile; unconfigured identity denies"
+        ],
+        "sha256": "0589a33ace1851c683fc59f8b56fcf7a333e08e9503c0c7b7f6a6fb4be342ca0"
+      },
+      {
+        "head": "create or replace function public",
+        "action": "retain",
+        "changes": [],
+        "sha256": "c476e40cde7bee18ee4db44dbf6bd912300bfbfa1ff1cfba92e799a39de11733"
+      },
+      {
+        "head": "revoke all on function public",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "7fef6ba732fdedf8e205e51bc4490572bd7173cf9b7b4a02d770abdf918042ae"
+      },
+      {
+        "head": "revoke all on function public",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "21bc857834153678db76d95b10c3a723a9c76ae8afaa523f2561a8b4cc4eb01e"
+      },
+      {
+        "head": "revoke all on function public",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "bbafcb1f61dbc42c5e7e4f37bb436dc337686a3bbb44ffae44740e203f11cd53"
+      },
+      {
+        "head": "revoke all on function public",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "180c764c1500f3cd376214f04d3ff3a24fcc970e2bc066b83ba4a095023c3aec"
+      },
+      {
+        "head": "revoke all on function public",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "997034798db5d8841720d0610dcb6757e0736d894a28432564435cacd1b45c96"
+      },
+      {
+        "head": "revoke all on function public",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "0a08472aa18de93a40a37081fc6d43cd3bb2b46eee09a1d7e3f89f595d9396d0"
+      },
+      {
+        "head": "revoke all on function public",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "34378ee5e6676ad3b45345e020f5b7b167c45464d36b25f9b59830550741c287"
+      },
+      {
+        "head": "revoke all on function public",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "9c6a78b6799cf2a02ca9a96e5098d9e0a9eea4ac513c022fd60077554124d87d"
+      },
+      {
+        "head": "grant execute on function public",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "f18be28d0305c0cef22a58b28664c4723363c4183eb341ef651e2a15fa9f8d6c"
+      },
+      {
+        "head": "grant execute on function public",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "898aa19e8f57b77cb3f0e02ba908b4cda86ea67cded8ff1b1c86ddd49849c2ab"
+      },
+      {
+        "head": "grant execute on function public",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "b0efcb1ce408fb6f9f4210390c1cb2f977b1e901dbab3d672a5b0f649456d246"
+      },
+      {
+        "head": "grant execute on function public",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "ba28028d3b1f0e1f76d9dd1063421e6c0a76b02de9858d081ecc778389bf23b8"
+      },
+      {
+        "head": "grant execute on function public",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "cdaf809e434aad7512df7be61276dfde4bbb05b593d671e09428d32a62e7f046"
+      },
+      {
+        "head": "grant execute on function public",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "823849ccc30840e9138646f012364e2413156caac774e24ee657639d576cc920"
+      },
+      {
+        "head": "grant execute on function public",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "04207269d87079a7eb720ace9eb19a2ec9551fdba9ea975f61d63401b0afba89"
+      },
+      {
+        "head": "commit",
+        "action": "omit",
+        "reason": "Runner owns transaction",
+        "sha256": "364647c86405c505850634a548a540e7738f7690d7e5f7d744edf0ba1dbbc575"
+      }
+    ]
+  },
+  {
+    "file": "202609060001_combo_quick_sales.sql",
+    "sha256": "10dedf690ff203fe3850a7a80889d2f4b841a9960ad2c38e0a06efaf07984e03",
+    "statements": [
+      {
+        "head": "begin",
+        "action": "omit",
+        "reason": "Runner owns transaction",
+        "sha256": "edd65695b320db381bb184e32a5dfcc16b4d4c822f560f090224bb840c63958b"
+      },
+      {
+        "head": "alter table public . sales",
+        "action": "retain",
+        "changes": [],
+        "sha256": "aab5b406d52f0ad74f8ccae396ec34590140d173d9a33de37d6ddc3d6848df08"
+      },
+      {
+        "head": "create or replace function public",
+        "action": "retain",
+        "changes": [],
+        "sha256": "1ebd290c38bc176b4ff5af1d53cc0809f03662e253e867bb3ef84b3896857b3a"
+      },
+      {
+        "head": "create or replace function public",
+        "action": "transform",
+        "changes": [
+          "Lock both supported product ID spellings"
+        ],
+        "sha256": "8625e68864aa6e844450866c41d268db33e94c694107f64ec7b0d523dfffd431"
+      },
+      {
+        "head": "drop function if exists public",
+        "action": "retain",
+        "changes": [],
+        "sha256": "7b40e1d24c9887cdc29c3e470860d3966313c4489facec6a7ff1aa5af5e55b2c"
+      },
+      {
+        "head": "create or replace function public",
+        "action": "transform",
+        "changes": [
+          "Require verified identity matching the admin profile; unconfigured identity denies",
+          "Compare original normalized request under key lock before pricing; persist request for replay"
+        ],
+        "sha256": "b935bb5a266595bdcab0b46dc3d57e0aa8967b273203e8a4960c49cdd63c2ea4"
+      },
+      {
+        "head": "create or replace function public",
+        "action": "transform",
+        "changes": [
+          "Require verified identity matching the admin profile; unconfigured identity denies",
+          "Reject deleted sales under row lock before side effects"
+        ],
+        "sha256": "938faf88d436dca0227968dce063aec2f72cb15ec1c32154e8a6c9746edb012c"
+      },
+      {
+        "head": "create or replace function public",
+        "action": "transform",
+        "changes": [
+          "Require verified identity matching the admin profile; unconfigured identity denies",
+          "Reject deleted sales under row lock before side effects"
+        ],
+        "sha256": "b2514831567e2449931d3c47cd4a91dd35f1bc13388cbae23f48ff8cc5e29e97"
+      },
+      {
+        "head": "create or replace function public",
+        "action": "transform",
+        "changes": [
+          "Require verified identity matching the admin profile; unconfigured identity denies",
+          "Reject deleted sales under row lock before side effects"
+        ],
+        "sha256": "e32ffbcd7a9a885ce0d6a51949b1d6190d189849e890abd4d2730f9fe33aa8df"
+      },
+      {
+        "head": "create or replace function public",
+        "action": "transform",
+        "changes": [
+          "Require verified identity matching the admin profile; unconfigured identity denies",
+          "Reject deleted sales under row lock before side effects"
+        ],
+        "sha256": "bfdc241c7826f71dfe358c912a452a90747e391ca255f8fac6b9b23792fe0f81"
+      },
+      {
+        "head": "drop function if exists public",
+        "action": "retain",
+        "changes": [],
+        "sha256": "f38ffdb751b19636922b10d872f0206c9aa2555b02177f0bb66c974672abdc56"
+      },
+      {
+        "head": "create or replace function public",
+        "action": "transform",
+        "changes": [
+          "Require verified identity matching the admin profile; unconfigured identity denies"
+        ],
+        "sha256": "d8a460b22c0f2c52d9cdb64f59369fde93ce49c6ae96cde784b0dc171046119f"
+      },
+      {
+        "head": "create or replace function public",
+        "action": "transform",
+        "changes": [
+          "Require verified identity matching the admin profile; unconfigured identity denies"
+        ],
+        "sha256": "4489c07b495935d08d3d90542ef53cefaf3e3ac9e2522aed5c4e5c610bac69e0"
+      },
+      {
+        "head": "create or replace function public",
+        "action": "retain",
+        "changes": [],
+        "sha256": "49c2533c1114af166cdaafb689673cac29a8d8fa9201be259931a73c1a7db316"
+      },
+      {
+        "head": "revoke all on function public",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "ce31a8765eb29554bb2d8b04b549246f409b14daefa0352bbe59198f0972a535"
+      },
+      {
+        "head": "revoke all on function public",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "3b6d7314c245f198e82b474c289be45faac489579146a880db2339c47b57e10f"
+      },
+      {
+        "head": "revoke all on function public",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "66ff1b28e6657ea5405b3cb2c7d58332ba8221f684eaa2715046fd244905db30"
+      },
+      {
+        "head": "revoke all on function public",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "e6d60c3f9996966f312a7dcf63b6f58999a8405605a4c5e070902ac9a3a39142"
+      },
+      {
+        "head": "revoke all on function public",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "9c6f345e62e79a10a0a1f4c5e81637f2634317d7e7968f4ca8d80c7a26ffa838"
+      },
+      {
+        "head": "revoke all on function public",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "de343fcdf44ad7bcda2ddd92e1347e9b2502940ce655317d2795876772113eec"
+      },
+      {
+        "head": "revoke all on function public",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "180c764c1500f3cd376214f04d3ff3a24fcc970e2bc066b83ba4a095023c3aec"
+      },
+      {
+        "head": "revoke all on function public",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "997034798db5d8841720d0610dcb6757e0736d894a28432564435cacd1b45c96"
+      },
+      {
+        "head": "revoke all on function public",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "9c6a78b6799cf2a02ca9a96e5098d9e0a9eea4ac513c022fd60077554124d87d"
+      },
+      {
+        "head": "revoke all on function public",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "21bc857834153678db76d95b10c3a723a9c76ae8afaa523f2561a8b4cc4eb01e"
+      },
+      {
+        "head": "grant execute on function public",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "0c248b5843af7498f1563a1392821b5a6c933fedd260e97ce8569a808f5c0612"
+      },
+      {
+        "head": "grant execute on function public",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "1bf04fe108d3dcf093b9d008c957c8f751ac1e49263f3b74ca6c2ede018477bd"
+      },
+      {
+        "head": "grant execute on function public",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "0eb6ca319fbad2a8fb136987f6414a91465373859bb6b1bd7394bb4c83f55fc6"
+      },
+      {
+        "head": "grant execute on function public",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "127823be5754385025afcde9a2293a0a82471d94bd86266ada0270a0b043e9cd"
+      },
+      {
+        "head": "grant execute on function public",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "784dec8f72ab76c8689b81118cfaf95b765125ebfb4db77262b7923b98de59f0"
+      },
+      {
+        "head": "grant execute on function public",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "38f3fbdbfbd3a7e95eb1b9b067f3c1e6478868f59bba0a785778c0cecca38762"
+      },
+      {
+        "head": "grant execute on function public",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "898aa19e8f57b77cb3f0e02ba908b4cda86ea67cded8ff1b1c86ddd49849c2ab"
+      },
+      {
+        "head": "grant execute on function public",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "b0efcb1ce408fb6f9f4210390c1cb2f977b1e901dbab3d672a5b0f649456d246"
+      },
+      {
+        "head": "grant execute on function public",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "823849ccc30840e9138646f012364e2413156caac774e24ee657639d576cc920"
+      },
+      {
+        "head": "grant execute on function public",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "04207269d87079a7eb720ace9eb19a2ec9551fdba9ea975f61d63401b0afba89"
+      },
+      {
+        "head": "commit",
+        "action": "omit",
+        "reason": "Runner owns transaction",
+        "sha256": "364647c86405c505850634a548a540e7738f7690d7e5f7d744edf0ba1dbbc575"
+      }
+    ]
+  },
+  {
+    "file": "202609060002_mix_match_bundle_pricing.sql",
+    "sha256": "7ef31b497807f33c240f921192a9016c0395bacc7e4a65e57f3fc4fcdafac344",
+    "statements": [
+      {
+        "head": "begin",
+        "action": "omit",
+        "reason": "Runner owns transaction",
+        "sha256": "edd65695b320db381bb184e32a5dfcc16b4d4c822f560f090224bb840c63958b"
+      },
+      {
+        "head": "alter table public . products",
+        "action": "retain",
+        "changes": [],
+        "sha256": "e7a9c5acfea52d81bfd30d8daa9dd685896cc9635028be32c8e15dede1477ec1"
+      },
+      {
+        "head": "alter table public . products",
+        "action": "retain",
+        "changes": [],
+        "sha256": "1b7cd876470539b78606235518c797964e9d27e5aa832c15bbea7b582d1574e7"
+      },
+      {
+        "head": "alter table public . products",
+        "action": "retain",
+        "changes": [],
+        "sha256": "806d1069899e991671d0f29ded8117471e14b459826cb89f25cf3c36f5f6944a"
+      },
+      {
+        "head": "alter table public . products",
+        "action": "retain",
+        "changes": [],
+        "sha256": "d67eb213714a21140e9f323a3fd06097f6f65a2849ce8f6188b2d869e9b8fbd9"
+      },
+      {
+        "head": "alter table public . products",
+        "action": "retain",
+        "changes": [],
+        "sha256": "b88aab31d00dd3fe49c1cd7c0496a823799f8821a385030ddad2bff45842004d"
+      },
+      {
+        "head": "update public . products set",
+        "action": "omit",
+        "reason": "Production seed/backfill excluded from empty baseline",
+        "sha256": "ca20e89b5016b99c7e99e73492366f7e353906e0e2fed2b30b3a3e52f2a61a79"
+      },
+      {
+        "head": "update public . products set",
+        "action": "omit",
+        "reason": "Production seed/backfill excluded from empty baseline",
+        "sha256": "2b40cb673bfec97b3cc93e76d18c81d61f06998219ae21fe4bab3fca2602221d"
+      },
+      {
+        "head": "create or replace function public",
+        "action": "retain",
+        "changes": [],
+        "sha256": "ba6b91cbbb854d2495b54162c0b26a96e800be927d02607e0ca9c21657f87e40"
+      },
+      {
+        "head": "revoke all on function public",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "ce31a8765eb29554bb2d8b04b549246f409b14daefa0352bbe59198f0972a535"
+      },
+      {
+        "head": "grant execute on function public",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "0c248b5843af7498f1563a1392821b5a6c933fedd260e97ce8569a808f5c0612"
+      },
+      {
+        "head": "commit",
+        "action": "omit",
+        "reason": "Runner owns transaction",
+        "sha256": "364647c86405c505850634a548a540e7738f7690d7e5f7d744edf0ba1dbbc575"
+      }
+    ]
+  },
+  {
+    "file": "202609130001_sale_locations_public_map.sql",
+    "sha256": "3b331fa0142b0e1672f03875507360e232222dea43e8431a119ee8c1d01bc516",
+    "statements": [
+      {
+        "head": "create table if not exists",
+        "action": "retain",
+        "changes": [],
+        "sha256": "aef364f08feae08a026474585671ae8e114a263caa817d376cde82eb786614c7"
+      },
+      {
+        "head": "drop trigger if exists sale_locations_set_updated_at",
+        "action": "retain",
+        "changes": [],
+        "sha256": "29dbf414b14ce2e344396ff28038f62a68592b2e892ad76264c51599e15d7efa"
+      },
+      {
+        "head": "create trigger sale_locations_set_updated_at before update",
+        "action": "retain",
+        "changes": [],
+        "sha256": "4054c124d14b774e9cfbceaf63db1de23402428dddebe65da34fcf08031553a2"
+      },
+      {
+        "head": "create index if not exists",
+        "action": "retain",
+        "changes": [],
+        "sha256": "585d9d90f5964b625bcdc4fd857ea1a0537f8cfa6aef092c1d1efa76584425d9"
+      },
+      {
+        "head": "create index if not exists",
+        "action": "retain",
+        "changes": [],
+        "sha256": "a6bb5244c322fa1261f85a56c216d9b32df2a6470c7299b88d8b1c63795f48e0"
+      },
+      {
+        "head": "alter table public . sale_locations",
+        "action": "retain",
+        "changes": [],
+        "sha256": "b44107181ed85454a55b8b578bfbe9277fc9daab773bc71b80560bdd639fc43a"
+      },
+      {
+        "head": "revoke all on public .",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "70a1e6d25eb1aed9fc36945a5cbd401b62970ae546f46d31f1b785c6131f5936"
+      },
+      {
+        "head": "drop policy if exists \"Admins can read sale locations\"",
+        "action": "omit",
+        "reason": "Provider RLS policies require reviewed identity integration",
+        "sha256": "738865c024de659657fac3a6dd714ffae5b6281d5587588e72f26780fcb2dd8a"
+      },
+      {
+        "head": "create policy \"Admins can read sale locations\" on public",
+        "action": "omit",
+        "reason": "Provider RLS policies require reviewed identity integration",
+        "sha256": "00bd2a5e407a8a9d34b20d177894d31458b06a24db2eedadff49e19c70f22000"
+      },
+      {
+        "head": "grant select on public .",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "40082a1787f4517cf8b3c0d26ea5ccde1225fec05b26b069f4638a4446cb05cf"
+      },
+      {
+        "head": "grant select , insert ,",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "882e881bee8ef4e072cecb5523fd7fa0a696d22c84a7468c113125dc33a6fd74"
+      },
+      {
+        "head": "create or replace function public",
+        "action": "retain",
+        "changes": [],
+        "sha256": "3995cfaec47c134cde657c922393d4ac3e0d0301190c125bd67d72ff9eb0729b"
+      },
+      {
+        "head": "revoke all on function public",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "01bb0dd8ff7697ae16095b01798c095f2b062a1618877bed4b8b47d720a3253c"
+      },
+      {
+        "head": "grant execute on function public",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "5a2144a3714a5f770f82e10abcc1a0e727977e35938f51eb18846036bee6d2ba"
+      }
+    ]
+  },
+  {
+    "file": "202609130002_manual_public_map_locations.sql",
+    "sha256": "fcdfbe8a8e2d0aa7dccda0b8c7c012269ec5cc062f811dc8fddbefed3b15a46f",
+    "statements": [
+      {
+        "head": "create table if not exists",
+        "action": "retain",
+        "changes": [],
+        "sha256": "51e6f74531ef4dbdd00a81335e60f17ec083d12960d48869d709061cb3a4b14e"
+      },
+      {
+        "head": "drop trigger if exists public_map_locations_set_updated_at",
+        "action": "retain",
+        "changes": [],
+        "sha256": "cf1c5b969045303d626a74528958f8e98ddd4f708d60e8255181a9a4a8f745f4"
+      },
+      {
+        "head": "create trigger public_map_locations_set_updated_at before update",
+        "action": "retain",
+        "changes": [],
+        "sha256": "f5526104751dea817ab8cd887f72c33f302dae10581f69a4693bc6a5529c4a6f"
+      },
+      {
+        "head": "create unique index if not",
+        "action": "retain",
+        "changes": [],
+        "sha256": "0f5f1c2d322d3deec2e2b996fb8e1adf6191fbb4fe2c3a23f6f1e0218063df16"
+      },
+      {
+        "head": "create unique index if not",
+        "action": "retain",
+        "changes": [],
+        "sha256": "8e7b532bb6e6987c66132fa7318eb23b1c0787d8b53357f4cd9e124341944ce1"
+      },
+      {
+        "head": "create index if not exists",
+        "action": "retain",
+        "changes": [],
+        "sha256": "1832f8e954afb67bdd2a8c24514d978915d6d4a7d9d043dca9a2341fa73f32a8"
+      },
+      {
+        "head": "alter table public . public_map_locations",
+        "action": "retain",
+        "changes": [],
+        "sha256": "d85f2ed98150dcf72682a048c54d1458bec7fcef122b29ff1133413b45869f1d"
+      },
+      {
+        "head": "revoke all on public .",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "261b8797c22d1f781b6c7fa39a7471fd5003ebe4e4e8aa84ef7ad96a11445d7f"
+      },
+      {
+        "head": "drop policy if exists \"Admins can read public map locations\"",
+        "action": "omit",
+        "reason": "Provider RLS policies require reviewed identity integration",
+        "sha256": "274dd2afa344a82f3a2329349afd5ea935e50dad94d1df09f0ebb1bab4e89a4f"
+      },
+      {
+        "head": "create policy \"Admins can read public map locations\" on public",
+        "action": "omit",
+        "reason": "Provider RLS policies require reviewed identity integration",
+        "sha256": "af03bed1314d8c680a0a4d5759b0935ad9ecacc72d998b194bed428ef6f764e0"
+      },
+      {
+        "head": "grant select on public .",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "a3027c53535df27cc7dc15c79ae5ad4921e18f07a64192a42ab934d4d78f527b"
+      },
+      {
+        "head": "grant select , insert ,",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "860e6f94125c359a97bc288dad5b3452d979d569325c0938cfb1314438231dd4"
+      }
+    ]
+  },
+  {
+    "file": "202609180001_reset_sales_data.sql",
+    "sha256": "63262bb7dead260f9e8910e5d7908a67f712fb193e6270f8ffc42964509e0a5f",
+    "statements": [
+      {
+        "head": "begin",
+        "action": "omit",
+        "reason": "Runner owns transaction",
+        "sha256": "edd65695b320db381bb184e32a5dfcc16b4d4c822f560f090224bb840c63958b"
+      },
+      {
+        "head": "alter table public . inventory_movements",
+        "action": "retain",
+        "changes": [],
+        "sha256": "c6ebe6812c24f70804bbbea0c7519d2dba16e82d19de8f7a3adca05015743ec3"
+      },
+      {
+        "head": "alter table public . inventory_movements",
+        "action": "retain",
+        "changes": [],
+        "sha256": "24fb5a363aed6437c78961d63b048511bb8c46fac6257736e36b939b1a28aad0"
+      },
+      {
+        "head": "create or replace function public",
+        "action": "transform",
+        "changes": [
+          "Require verified identity matching the admin profile; unconfigured identity denies",
+          "Reject deleted sales under row lock before side effects"
+        ],
+        "sha256": "478aaa45c7ececea64aadcf27d684517fef69836601292120cfd58984c8d2eb1"
+      },
+      {
+        "head": "create or replace function public",
+        "action": "transform",
+        "changes": [
+          "Require verified identity matching the admin profile; unconfigured identity denies"
+        ],
+        "sha256": "333aac42a9c4027218c7023a67ff964998e6af09f558b3d37fa35944c192e6b6"
+      },
+      {
+        "head": "revoke all on function public",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "e6d60c3f9996966f312a7dcf63b6f58999a8405605a4c5e070902ac9a3a39142"
+      },
+      {
+        "head": "revoke all on function public",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "bca5324d5440de7d0a43f08a002363d59ea3edad52e55a5c1dd0c235ed385d6f"
+      },
+      {
+        "head": "grant execute on function public",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "127823be5754385025afcde9a2293a0a82471d94bd86266ada0270a0b043e9cd"
+      },
+      {
+        "head": "grant execute on function public",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "a8c56c6f7bd38ffec7ac6c4981e22609da4cc5e8800aea57ec2cc6ce549f5cd4"
+      },
+      {
+        "head": "commit",
+        "action": "omit",
+        "reason": "Runner owns transaction",
+        "sha256": "364647c86405c505850634a548a540e7738f7690d7e5f7d744edf0ba1dbbc575"
+      }
+    ]
+  },
+  {
+    "file": "202609180002_fix_reset_sales_delete_where.sql",
+    "sha256": "5de0d72c34c33455f6c8428a60c895c22df5f8e9e02dac66104b5e6cd58b83ea",
+    "statements": [
+      {
+        "head": "begin",
+        "action": "omit",
+        "reason": "Runner owns transaction",
+        "sha256": "edd65695b320db381bb184e32a5dfcc16b4d4c822f560f090224bb840c63958b"
+      },
+      {
+        "head": "create or replace function public",
+        "action": "transform",
+        "changes": [
+          "Require verified identity matching the admin profile; unconfigured identity denies"
+        ],
+        "sha256": "97f97825e86959e134c7970a36a77fd5dfd219e46a6e558e508f810eb7564e3f"
+      },
+      {
+        "head": "revoke all on function public",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "bca5324d5440de7d0a43f08a002363d59ea3edad52e55a5c1dd0c235ed385d6f"
+      },
+      {
+        "head": "grant execute on function public",
+        "action": "omit",
+        "reason": "Provider privileges not portable; default deny",
+        "sha256": "a8c56c6f7bd38ffec7ac6c4981e22609da4cc5e8800aea57ec2cc6ce549f5cd4"
+      },
+      {
+        "head": "commit",
+        "action": "omit",
+        "reason": "Runner owns transaction",
+        "sha256": "364647c86405c505850634a548a540e7738f7690d7e5f7d744edf0ba1dbbc575"
+      }
+    ]
+  }
+]

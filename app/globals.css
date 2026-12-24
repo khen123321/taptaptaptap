@@ -292,6 +292,7 @@ html[data-theme="dark"] .storefront {
     visibility 180ms ease;
 }
 
+.brand-logo-fixed-light .brand-logo-image,
 html[data-theme="light"] .brand-logo-theme .brand-logo-light,
 html[data-theme="dark"] .brand-logo-theme .brand-logo-dark,
 .brand-logo-footer .brand-logo-dark {
@@ -324,10 +325,6 @@ html:has([role="dialog"][aria-modal="true"]) { overflow: hidden !important; }
 }
 .brand-intro-mark img {
   position: relative;
-  mix-blend-mode: multiply;
-  mask-image: linear-gradient(to right, transparent, black 7% 94%, transparent),
-    linear-gradient(transparent 10%, black 20% 76%, transparent 88%);
-  mask-composite: intersect;
   width: 100%;
   height: 100%;
   object-fit: contain;
