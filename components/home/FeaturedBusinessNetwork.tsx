@@ -10,14 +10,31 @@ import "./FeaturedBusinessNetwork.css";
 type Partner = FeaturedBusiness & { logoUrl: string };
 type Camera = { x: number; y: number; scale: number };
 type Pointer = { x: number; y: number; startX: number; startY: number; time: number };
+type Slide = { from: number; backward: boolean; id: number };
 const clamp = (n: number, low: number, high: number) => Math.max(low, Math.min(high, n));
 const focusSize = () => window.matchMedia("(max-width: 640px)").matches ? 160 : 220;
+
+function BusinessDetails({ business, onClose, outgoing = false }: {
+  business: Partner; onClose?: () => void; outgoing?: boolean;
+}) {
+  return <article className={`network-selected-details${outgoing ? " network-details-outgoing" : ""}`} aria-hidden={outgoing || undefined}>
+    {!outgoing && <button className="network-card-close" type="button" aria-label="Close business details" onClick={onClose}><X size={16} /></button>}
+    <div className="network-card-content">
+      <h3 className="theme-text">{business.name}</h3>
+      <p className="theme-text-muted"><MapPin size={15} aria-hidden="true" /><span>{business.location}</span></p>
+      {business.website_url && (outgoing
+        ? <span className="theme-accent network-website-label">Visit website or social page ↗</span>
+        : <a className="theme-accent" href={business.website_url} target="_blank" rel="noopener noreferrer">Visit website or social page ↗</a>)}
+    </div>
+  </article>;
+}
 
 export function FeaturedBusinessNetwork({ partners }: { partners: Partner[] }) {
   const network = useMemo(() => buildNetwork(partners.length), [partners.length]);
   const edges = useMemo(() => network.edges.map(edge => ({ ...trimEdge(edge), direct: edge.direct })), [network]);
   const viewport = useRef<HTMLDivElement>(null);
   const world = useRef<HTMLDivElement>(null);
+  const focusRings = useRef<HTMLDivElement>(null);
   const camera = useRef<Camera>({ x: 0, y: 0, scale: 1 });
   const fit = useRef(1);
   const frame = useRef<number | null>(null);
@@ -25,6 +42,9 @@ export function FeaturedBusinessNetwork({ partners }: { partners: Partner[] }) {
   const dragged = useRef(false);
   const selectedRef = useRef(-1);
   const [selected, setSelected] = useState(-1);
+  const [slideBackward, setSlideBackward] = useState(false);
+  const [slide, setSlide] = useState<Slide | null>(null);
+  const slideId = useRef(0);
   const [interacting, setInteracting] = useState(false);
   const [showSwipeTutorial, setShowSwipeTutorial] = useState(false);
   const tutorialSeen = useRef(false);
@@ -35,7 +55,19 @@ export function FeaturedBusinessNetwork({ partners }: { partners: Partner[] }) {
     if (world.current) world.current.style.visibility = "visible";
     if (world.current) world.current.style.transform =
       `translate3d(${value.x}px, ${value.y}px, 0) scale(${value.scale})`;
-  }, []);
+    const point = network.points[selectedRef.current];
+    if (focusRings.current && point) {
+      const ring = focusRings.current.style;
+      ring.left = `calc(50% + ${point.x * value.scale + value.x}px)`;
+      ring.top = `calc(50% + ${point.y * value.scale + value.y}px)`;
+      ring.width = `${NODE_SIZE * value.scale}px`;
+      ring.height = `${NODE_SIZE * value.scale}px`;
+    }
+  }, [network]);
+
+  useEffect(() => {
+    if (selected >= 0) paint(camera.current);
+  }, [selected, paint]);
 
   const cancel = useCallback(() => {
     if (frame.current !== null) cancelAnimationFrame(frame.current);
@@ -66,6 +98,9 @@ export function FeaturedBusinessNetwork({ partners }: { partners: Partner[] }) {
     if (!partners.length) return;
     const next = (index + partners.length) % partners.length;
     const point = network.points[next];
+    const previous = selectedRef.current;
+    const backward = previous >= 0 && index < previous;
+    setSlideBackward(backward);
     selectedRef.current = next;
     setSelected(next);
     if (!tutorialSeen.current) {
@@ -73,10 +108,26 @@ export function FeaturedBusinessNetwork({ partners }: { partners: Partner[] }) {
       setShowSwipeTutorial(true);
     }
     const scale = focusSize() / NODE_SIZE;
-    animate({ x: -point.x * scale, y: -point.y * scale - focusSize() * .4, scale });
-  }, [partners.length, network, animate]);
+    const target = { x: -point.x * scale, y: -point.y * scale - focusSize() * .4, scale };
+    if (previous >= 0 && previous !== next) {
+      cancel();
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      setSlide(reduced ? null : { from: previous, backward, id: ++slideId.current });
+      paint(target);
+    } else if (previous < 0) {
+      setSlide(null);
+      animate(target);
+    }
+  }, [partners.length, network, animate, cancel, paint]);
+
+  useEffect(() => {
+    if (!slide) return;
+    const timeout = window.setTimeout(() => setSlide(null), 450);
+    return () => window.clearTimeout(timeout);
+  }, [slide]);
 
   const reset = useCallback(() => {
+    setSlide(null);
     selectedRef.current = -1;
     setSelected(-1);
     animate({ x: 0, y: 0, scale: fit.current });
@@ -126,6 +177,7 @@ export function FeaturedBusinessNetwork({ partners }: { partners: Partner[] }) {
 
   function pointerDown(event: React.PointerEvent<HTMLDivElement>) {
     if (event.pointerType === "mouse" && event.button !== 0) return;
+    if (event.target instanceof Element && event.target.closest(".network-selected-details a, .network-selected-details button")) return;
     cancel();
     if (!pointers.current.size) dragged.current = false;
     pointers.current.set(event.pointerId, { x: event.clientX, y: event.clientY,
@@ -181,7 +233,7 @@ export function FeaturedBusinessNetwork({ partners }: { partners: Partner[] }) {
       <div className="network-shell mx-auto max-w-7xl">
         <h2 id="featured-network-title" className="text-center text-3xl font-bold theme-text">Featured Business Network</h2>
         <p className="network-instructions">Explore the network. Drag to move, pinch to zoom, or select a business.</p>
-        <div ref={viewport} className={`network-viewport${interacting ? " is-dragging" : ""}`}
+        <div ref={viewport} className={`network-viewport${selected >= 0 ? " has-selection" : ""}${slideBackward ? " is-backward" : ""}${slide ? " is-sliding" : ""}${interacting ? " is-dragging" : ""}`}
           role="region" aria-label="Featured business network" tabIndex={0}
           onPointerDown={pointerDown} onPointerMove={pointerMove}
           onPointerUp={event => pointerEnd(event)} onPointerCancel={event => pointerEnd(event, true)}
@@ -215,18 +267,24 @@ export function FeaturedBusinessNetwork({ partners }: { partners: Partner[] }) {
               <CroppedLogo src={partner.logoUrl} crop={partner.logo_crop ?? undefined} />
             </button>)}
           </div>
+          {active && <div ref={focusRings} className="network-focus-rings" aria-hidden="true" />}
+          {slide && active && partners[slide.from] && <div className={`network-slide-logos${slide.backward ? " is-backward" : ""}`} key={slide.id} aria-hidden="true">
+            <div className="network-slide-logo network-slide-out">
+              <CroppedLogo src={partners[slide.from].logoUrl} crop={partners[slide.from].logo_crop ?? undefined} />
+            </div>
+            <div className="network-slide-logo network-slide-in">
+              <CroppedLogo src={active.logoUrl} crop={active.logo_crop ?? undefined} />
+            </div>
+            <div className="network-slide-pulse" />
+          </div>}
           {showSwipeTutorial && selected >= 0 && <div className="network-swipe-tutorial" aria-hidden="true">
             <ChevronLeft size={15} /><Hand size={20} /><ChevronRight className="network-tutorial-arrow" size={15} />
             <span>Swipe or drag to explore</span>
           </div>}
-          {active && <article className="network-selected-details" key={active.id}>
-            <button className="network-card-close" type="button" aria-label="Close business details" onClick={reset}><X size={16} /></button>
-            <div className="network-card-content">
-              <h3 className="theme-text">{active.name}</h3>
-              <p className="theme-text-muted"><MapPin size={15} aria-hidden="true" /> {active.location}</p>
-              {active.website_url && <a className="theme-accent" href={active.website_url} target="_blank" rel="noopener noreferrer">Visit website or social page ↗</a>}
-            </div>
-          </article>}
+          {active && <div className="network-details-wrap">
+            {slide && partners[slide.from] && <BusinessDetails key={`out-${slide.id}`} business={partners[slide.from]} outgoing />}
+            <BusinessDetails key={`in-${active.id}`} business={active} onClose={reset} />
+          </div>}
         </div>
       </div>
     </section>
